@@ -2,73 +2,88 @@
 
 import { useEffect } from "react";
 
-// Movimento da página: ícones que acompanham a rolagem, aparição suave dos títulos,
-// linha do tempo das etapas e fechamento do menu no celular. Sem bibliotecas.
+// Movimento da página, sem bibliotecas:
+// - faixa de serviços que corre e acelera/inverte com a rolagem (ícones giram junto);
+// - ícones animados só quando estão na tela;
+// - linha do tempo das etapas; barra/botão do WhatsApp; fechamento do menu no celular.
 export default function Movimento() {
   useEffect(() => {
-    const raiz = document.documentElement;
     const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const limpar: (() => void)[] = [];
+    const ouvir = (alvo: EventTarget, ev: string, fn: EventListener, opt?: AddEventListenerOptions) => {
+      alvo.addEventListener(ev, fn, opt);
+      limpar.push(() => alvo.removeEventListener(ev, fn));
+    };
 
-    // Fecha o menu do celular ao tocar em um link.
     const menu = document.querySelector<HTMLDetailsElement>("details[data-menu]");
-    const fechar = (e: Event) => {
-      if ((e.target as HTMLElement).closest("a") && menu) menu.open = false;
-    };
-    menu?.addEventListener("click", fechar);
+    if (menu) ouvir(menu, "click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) menu.open = false;
+    });
 
-    // Barra do WhatsApp no celular: depois da capa, escondida quando o rodapé (com o mesmo botão) aparece.
-    const barra = document.querySelector<HTMLElement>("[data-barra]");
+    // WhatsApp fixo: aparece depois da capa e some quando o rodapé (com o mesmo botão) chega.
+    const fixos = [...document.querySelectorAll<HTMLElement>("[data-fixo]")];
     const rodape = document.querySelector("footer");
-    const atualizarBarra = () => {
-      if (!barra) return;
+    const atualizarFixos = () => {
       const fim = rodape ? rodape.getBoundingClientRect().top < innerHeight : false;
-      barra.classList.toggle("mostrar", scrollY > innerHeight * 0.8 && !fim);
+      const mostrar = scrollY > innerHeight * 0.75 && !fim;
+      for (const f of fixos) f.classList.toggle("mostrar", mostrar);
     };
-    atualizarBarra();
-    addEventListener("scroll", atualizarBarra, { passive: true });
+    atualizarFixos();
+    ouvir(window, "scroll", atualizarFixos, { passive: true });
 
-    if (calmo)
-      return () => {
-        menu?.removeEventListener("click", fechar);
-        removeEventListener("scroll", atualizarBarra);
-      };
+    if (calmo) return () => limpar.forEach((f) => f());
 
-    // Aparição: o que já está na tela fica visível antes de esconder o resto (sem piscar).
-    const alvos = [...document.querySelectorAll<HTMLElement>("[data-revela]")];
-    const vh0 = innerHeight;
-    for (const el of alvos) if (el.getBoundingClientRect().top < vh0 * 0.95) el.classList.add("visivel");
-    raiz.classList.add("revela-pronto");
-    const io = new IntersectionObserver(
-      (itens) => {
-        for (const i of itens)
-          if (i.isIntersecting) {
-            i.target.classList.add("visivel");
-            io.unobserve(i.target);
-          }
-      },
-      { rootMargin: "0px 0px -10% 0px" },
-    );
-    for (const el of alvos) if (!el.classList.contains("visivel")) io.observe(el);
+    // Ícones animados: só rodam quando a área está na tela.
+    const vivos = new IntersectionObserver((itens) => {
+      for (const i of itens) i.target.classList.toggle("vivo", i.isIntersecting);
+    });
+    document.querySelectorAll("[data-vivo]").forEach((el) => vivos.observe(el));
+    limpar.push(() => vivos.disconnect());
 
-    const flutuantes = [...document.querySelectorAll<HTMLElement>("[data-flutua]")].map((el) => ({
+    const faixas = [...document.querySelectorAll<HTMLElement>("[data-faixa]")].map((el) => ({
       el,
-      base: (el.closest("section, footer, header") ?? el.parentElement) as HTMLElement,
-      v: parseFloat(el.dataset.flutua ?? "0.2"),
+      trilho: el.querySelector<HTMLElement>("[data-faixa-trilho]"),
+      x: 0,
+      sentido: el.dataset.faixa === "-1" ? -1 : 1,
+      naTela: true,
     }));
+    const olhoFaixa = new IntersectionObserver((itens) => {
+      for (const i of itens) {
+        const f = faixas.find((f) => f.el === i.target);
+        if (f) f.naTela = i.isIntersecting;
+      }
+    });
+    faixas.forEach((f) => olhoFaixa.observe(f.el));
+    limpar.push(() => olhoFaixa.disconnect());
+
     const trilhas = [...document.querySelectorAll<HTMLElement>("[data-trilha]")];
     for (const t of trilhas) t.setAttribute("data-ligada", "");
 
-    let pedido = 0;
-    const quadro = () => {
-      pedido = 0;
+    let ultimoY = scrollY;
+    let velocidade = 0;
+    let direcao = 1;
+    let quadro = 0;
+    let primeira = true;
+    const passo = () => {
+      quadro = requestAnimationFrame(passo);
       const vh = innerHeight;
-      for (const { el, base, v } of flutuantes) {
-        const r = base.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > vh * 2) continue;
-        const d = r.top + r.height / 2 - vh / 2;
-        el.style.setProperty("--fy", (-d * v).toFixed(1) + "px");
-        el.style.setProperty("--fr", (d * v * 0.04).toFixed(2) + "deg");
+      const dy = scrollY - ultimoY;
+      ultimoY = scrollY;
+      if (dy !== 0) direcao = dy > 0 ? 1 : -1;
+      velocidade = velocidade * 0.92 + Math.min(Math.abs(dy), 80) * 0.08;
+
+      for (const f of faixas) {
+        if (!f.naTela || !f.trilho) continue;
+        const metade = f.trilho.scrollWidth / 2;
+        f.x -= (0.7 + velocidade * 0.9) * direcao * f.sentido;
+        if (f.x <= -metade) f.x += metade;
+        if (f.x > 0) f.x -= metade;
+        f.trilho.style.transform = "translate3d(" + f.x.toFixed(1) + "px,0,0)";
+        f.trilho.style.setProperty("--giro", (f.x * 0.8).toFixed(1) + "deg");
       }
+
+      if (dy === 0 && velocidade < 0.05 && !primeira) return;
+      primeira = false;
       for (const t of trilhas) {
         const r = t.getBoundingClientRect();
         const p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / r.height));
@@ -77,20 +92,11 @@ export default function Movimento() {
           e.classList.toggle("ativa", e.getBoundingClientRect().top < vh * 0.62);
       }
     };
-    const pedir = () => {
-      if (!pedido) pedido = requestAnimationFrame(quadro);
-    };
-    quadro();
-    addEventListener("scroll", pedir, { passive: true });
-    addEventListener("resize", pedir);
-    return () => {
-      removeEventListener("scroll", pedir);
-      removeEventListener("resize", pedir);
-      menu?.removeEventListener("click", fechar);
-      removeEventListener("scroll", atualizarBarra);
-      io.disconnect();
-      cancelAnimationFrame(pedido);
-    };
+    quadro = requestAnimationFrame(passo);
+    ouvir(window, "resize", () => (primeira = true));
+    limpar.push(() => cancelAnimationFrame(quadro));
+
+    return () => limpar.forEach((f) => f());
   }, []);
   return null;
 }

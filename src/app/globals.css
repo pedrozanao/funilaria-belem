@@ -1,14 +1,21 @@
 @import "tailwindcss";
 
+/*
+  Paleta pela psicologia das cores:
+  - azul-noite: confiança e segurança (quem deixa o carro precisa confiar);
+  - latão/dourado: qualidade, cuidado e tradição (desde 1980), herdado do amarelo da marca;
+  - marfim: limpeza, calma e acabamento, no lugar do branco frio.
+*/
 @theme inline {
-  --color-fundo: #f4f6fb;
-  --color-painel: #ffffff;
-  --color-linha: #dbe2ef;
-  --color-texto: #0d1b33;
-  --color-suave: #4b5872;
-  --color-noite: #081a3a;
-  --color-marca: #1447b8;
-  --color-ouro: #ffc21a;
+  --color-marfim: #f6f2ea;
+  --color-marfim-2: #ede6d8;
+  --color-linha: #ddd3c1;
+  --color-tinta: #0f1b2b;
+  --color-suave: #545e6e;
+  --color-noite: #0b1a2e;
+  --color-noite-2: #13263f;
+  --color-ouro: #d4b473;
+  --color-ouro-escuro: #85652a;
   --font-sans: var(--font-corpo);
   --font-display: var(--font-titulo);
 }
@@ -16,95 +23,153 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-fundo);
-  color: var(--color-texto);
-  font-family: var(--font-sans), sans-serif;
+  background: var(--color-marfim);
+  color: var(--color-tinta);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 350;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
 }
 
-section[id] {
-  scroll-margin-top: 5.5rem;
-}
+section[id], footer[id] { scroll-margin-top: 5rem; }
+
+::selection { background: var(--color-ouro); color: var(--color-noite); }
 
 :focus-visible {
-  outline: 3px solid #3b82f6;
+  outline: 2px solid var(--color-ouro-escuro);
   outline-offset: 3px;
 }
+.escuro :focus-visible { outline-color: var(--color-ouro); }
 
+.pular {
+  position: absolute; left: 1rem; top: -4rem; z-index: 60;
+  background: var(--color-ouro); color: var(--color-noite);
+  padding: .75rem 1.25rem; border-radius: 999px; font-size: .875rem;
+}
+.pular:focus { top: .75rem; }
+
+/* Um só formato de botão: pílula fina. */
 @utility botao {
-  @apply inline-flex min-h-12 items-center justify-center rounded-md px-6 text-center font-semibold transition active:scale-[0.98];
+  @apply inline-flex min-h-13 items-center justify-center gap-3 rounded-full px-7 text-[0.95rem] font-medium tracking-[0.01em];
+  transition: transform .25s cubic-bezier(.2,.7,.2,1), background-color .25s, color .25s, border-color .25s;
+  &:hover { transform: translateY(-2px); }
+  &:active { transform: translateY(0) scale(.98); }
+  & svg { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+  &:hover svg { transform: translateX(4px); }
 }
 
 @layer components {
-  .wrap {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  .wrap { @apply mx-auto w-full max-w-[78rem] px-6 sm:px-10; }
+
+  /* Sobretítulo fino em caixa alta, com um traço antes. */
+  .sobretitulo {
+    @apply inline-flex items-center gap-4 text-xs font-medium uppercase text-ouro-escuro;
+    letter-spacing: .28em;
   }
-  .rotulo {
-    @apply text-sm font-bold uppercase tracking-widest text-marca;
+  .sobretitulo::before { content: ""; @apply h-px w-8 bg-current opacity-70; }
+  .escuro .sobretitulo { @apply text-ouro; }
+
+  .titulo {
+    @apply font-display font-normal text-balance;
+    font-size: clamp(2.35rem, 1.5rem + 2.6vw, 3.9rem);
+    line-height: 1.04;
+    letter-spacing: -0.012em;
   }
-  .h2 {
-    @apply font-display text-3xl font-extrabold leading-tight tracking-tight text-balance sm:text-4xl;
+  .titulo em { @apply italic text-ouro-escuro; }
+  .escuro .titulo em { @apply text-ouro; }
+
+  .lead { @apply text-lg leading-relaxed text-suave sm:text-xl; font-weight: 300; }
+  .escuro .lead { @apply text-marfim/75; }
+
+  .botao-ouro { @apply botao bg-ouro text-noite hover:bg-marfim; }
+  .botao-noite { @apply botao bg-noite text-marfim hover:bg-noite-2; }
+  .botao-linha { @apply botao border border-current/30 hover:border-current; }
+
+  /* Link com sublinhado que se desenha. */
+  .traco {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size .35s cubic-bezier(.2,.7,.2,1);
+    padding-bottom: 2px;
   }
-  .bloco {
-    @apply rounded-2xl border border-linha bg-painel transition duration-200 hover:-translate-y-0.5 hover:border-marca hover:shadow-xl;
-  }
-  .botao-cheio {
-    @apply botao bg-marca text-white hover:bg-noite;
-  }
-  .botao-ouro {
-    @apply botao bg-ouro text-noite hover:bg-white;
-  }
-  .botao-linha {
-    @apply botao border border-white/40 text-white hover:border-white hover:bg-white/10;
-  }
-  .trilho {
-    @apply flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth;
-    scrollbar-width: none;
-  }
+  .traco:hover, .traco:focus-visible { background-size: 100% 1px; }
+
+  .moldura { @apply relative overflow-hidden; }
+  .moldura img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+  .moldura:hover img { transform: scale(1.035); }
+
+  .cartao { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .cartao:hover { transform: translateY(-3px); }
+
   .campo {
-    @apply mb-1 text-xs font-bold uppercase tracking-widest text-marca;
+    @apply mb-2 block text-[0.7rem] font-medium uppercase text-ouro-escuro;
+    letter-spacing: .26em;
   }
-  .valor {
-    @apply inline-flex min-h-9 items-center font-semibold underline-offset-4 hover:text-marca hover:underline;
-  }
-  .rolagem {
-    @apply overflow-hidden;
-    container-type: inline-size;
-  }
-  .rolagem-trilho {
-    @apply flex w-max;
-    animation: correr 60s linear infinite;
-  }
+
+  .rolagem { @apply overflow-hidden; container-type: inline-size; }
+  .rolagem-trilho { @apply flex w-max; animation: correr 70s linear infinite; }
   .rolagem:hover .rolagem-trilho,
-  .rolagem:focus-within .rolagem-trilho {
-    animation-play-state: paused;
-  }
+  .rolagem:focus-within .rolagem-trilho { animation-play-state: paused; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .entrada > * {
-    animation: entrar 0.6s ease-out both;
-  }
-  .entrada > :nth-child(2) { animation-delay: 0.08s; }
-  .entrada > :nth-child(3) { animation-delay: 0.16s; }
-  .entrada > :nth-child(4) { animation-delay: 0.24s; }
+/* Ícones finos que flutuam e acompanham a rolagem (Movimento.tsx escreve --fy e --fr). */
+.flutua {
+  pointer-events: none;
+  transform: translate3d(0, var(--fy, 0px), 0) rotate(var(--fr, 0deg));
+  will-change: transform;
 }
+.flutua-boia { display: block; animation: boiar 7s ease-in-out infinite; }
+.flutua:nth-of-type(2n) .flutua-boia { animation-duration: 9s; animation-delay: -3s; }
+.flutua:nth-of-type(3n) .flutua-boia { animation-duration: 11s; animation-delay: -5s; }
+.anel {
+  display: grid; place-items: center; border-radius: 999px;
+  border: 1px solid color-mix(in oklab, currentColor 28%, transparent);
+}
+
+/* Barra do celular: escondida na capa e perto do rodapé. */
+.barra { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.barra:not(.mostrar) { transform: translateY(110%); visibility: hidden; transition: transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s .45s; }
+
+/* Linha do tempo das etapas, preenchida conforme a rolagem. */
+.trilha { position: relative; }
+.trilha::before, .trilha::after {
+  content: ""; position: absolute; left: 1.4rem; top: 1.75rem; bottom: 1.75rem; width: 1px;
+}
+.trilha::before { background: var(--color-linha); }
+.trilha::after {
+  background: var(--color-ouro-escuro);
+  transform-origin: top; transform: scaleY(var(--progresso, 1));
+}
+.etapa-num { transition: background-color .4s, color .4s, border-color .4s; }
+.trilha[data-ligada] .etapa:not(.ativa) .etapa-num {
+  background: var(--color-marfim); color: var(--color-suave); border-color: var(--color-linha);
+}
+
+/* Aparição suave: só quando o script já marcou o que está na tela. */
+.revela-pronto [data-revela]:not(.visivel) { opacity: 0; transform: translateY(22px); }
+[data-revela] { transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .entrada > * { animation: entrar 1s cubic-bezier(.2,.7,.2,1) both; }
+  .entrada > :nth-child(2) { animation-delay: .1s; }
+  .entrada > :nth-child(3) { animation-delay: .2s; }
+  .entrada > :nth-child(4) { animation-delay: .3s; }
+  .entrada > :nth-child(5) { animation-delay: .4s; }
+  .foto-entra { animation: foto 1.4s cubic-bezier(.2,.7,.2,1) both; }
+}
+
+@keyframes entrar { from { opacity: 0; transform: translateY(18px); } }
+@keyframes foto { from { opacity: 0; clip-path: inset(8% 8% 8% 8%); } }
+@keyframes boiar { 50% { transform: translateY(-10px) rotate(4deg); } }
+@keyframes correr { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-}
-
-@keyframes entrar {
-  from { opacity: 0; transform: translateY(14px); }
-}
-
-@keyframes correr {
-  to { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
   .rolagem { overflow-x: auto; }
-  .rolagem-trilho { animation: none; }
+  .rolagem-trilho, .flutua-boia { animation: none; }
+  .flutua { transform: none; }
+  .trilha::after { transform: none; }
 }

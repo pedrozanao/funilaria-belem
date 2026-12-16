@@ -233,7 +233,7 @@ main .carrossel-v p { text-align: left; }
 
 /* Botões, links de ação, cards e o +: crescem com mola ao passar o mouse, como as fotos de veículos. */
 /* Header: logo, itens do menu e botão do menu no celular. */
-.marca-link { transform-origin: left center; transition: scale .7s var(--mola); }
+.marca-link { transition: translate .7s var(--mola), scale .7s var(--mola); }
 .menu-link { transition: color .3s, background-size .45s var(--saida), scale .7s var(--mola); }
 .menu-botao { transition: scale .7s var(--mola), border-color .3s, color .3s; }
 
@@ -252,8 +252,9 @@ main .carrossel-v p { text-align: left; }
   .whats-flutuante:hover { scale: 1.14; box-shadow: 0 20px 40px -10px rgb(37 211 102 / .55); }
   .whats-flutuante:active { scale: .96; }
 
-  .marca-link:hover { scale: 1.07; }
-  .marca-link:active { scale: .97; transition-duration: .15s; }
+  /* Logo: mesmo efeito dos botões (sobe 3px e cresce 6%). */
+  .marca-link:hover { translate: 0 -3px; scale: 1.06; }
+  .marca-link:active { translate: 0; scale: .97; transition-duration: .15s; }
   .menu-link:hover { scale: 1.12; }
   .menu-botao:hover { scale: 1.1; border-color: var(--color-ouro); color: var(--color-ouro); }
 

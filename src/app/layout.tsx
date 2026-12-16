@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Antonio, Barlow_Condensed, Inter } from "next/font/google";
+import DadosGoogle from "@/components/DadosGoogle";
+import { enderecoSite } from "@/data/site";
 import "./globals.css";
 
 // Tipografia de oficina: títulos condensados e fortes, rótulos condensados, texto em Inter.
@@ -12,17 +14,12 @@ const condensada = Barlow_Condensed({
 });
 const corpo = Inter({ variable: "--font-corpo", subsets: ["latin"], display: "swap" });
 
-// Endereço público do site, para a imagem de prévia ao compartilhar o link (WhatsApp, redes).
-// Na Vercel vem do próprio projeto; fora dela, usa o endereço local.
-const enderecoSite = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:20129";
-
 export const metadata: Metadata = {
   metadataBase: new URL(enderecoSite),
   title: "Funilaria e Pintura BELÉM",
   description:
-    "Funilaria, pintura em cabine, polimento e cristalização em Rio Claro. Atendemos particulares e diversas seguradoras. Rua 8 B, 860, Bela Vista.",
+    "Funilaria e pintura em Rio Claro, SP, desde 1980. Pintura em cabine, polimento e cristalização. Atendemos particulares e diversas seguradoras. Rua 8 B, 860, Bela Vista.",
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Funilaria e Pintura BELÉM · Rio Claro, SP",
     description: "Funilaria e pintura em cabine na Bela Vista, desde 1980. Particulares e seguradoras.",
@@ -46,7 +43,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: ligarRevelacao }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <DadosGoogle />
+        {children}
+      </body>
     </html>
   );
 }

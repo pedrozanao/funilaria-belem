@@ -5,7 +5,8 @@ import { useEffect } from "react";
 // Movimento da página, sem bibliotecas:
 // - faixa de serviços que corre e acelera/inverte com a rolagem (ícones giram junto);
 // - ícones animados só quando estão na tela;
-// - linha do tempo das etapas; barra/botão do WhatsApp; fechamento do menu no celular.
+// - linha do tempo das etapas; barra/botão do WhatsApp; fechamento do menu no celular;
+// - revelação dos blocos ao entrar e sair da tela.
 export default function Movimento() {
   useEffect(() => {
     const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -31,7 +32,47 @@ export default function Movimento() {
     atualizarFixos();
     ouvir(window, "scroll", atualizarFixos, { passive: true });
 
+    // Revelação: blocos aparecem quando entram na tela e se desfazem quando saem (CSS em globals.css).
+    // Só roda se o layout ligou "anima"; confirma com data-revela-pronto para a trava de segurança.
+    const raiz = document.documentElement;
+    if (raiz.classList.contains("anima")) {
+      const blocos = [...document.querySelectorAll<HTMLElement>("[data-grupo], [data-revela]")];
+      for (const b of blocos) {
+        if (!b.hasAttribute("data-grupo")) continue;
+        [...b.children].forEach((filho, n) => (filho as HTMLElement).style.setProperty("--ordem", String(Math.min(n, 6))));
+      }
+      const revela = new IntersectionObserver(
+        (itens) => {
+          for (const i of itens) {
+            const el = i.target as HTMLElement;
+            if (i.isIntersecting) el.dataset.estado = "dentro";
+            else if (el.dataset.estado === "dentro") el.dataset.estado = "fora";
+          }
+        },
+        { rootMargin: "0px 0px -10% 0px" },
+      );
+      blocos.forEach((b) => revela.observe(b));
+      limpar.push(() => revela.disconnect());
+      raiz.setAttribute("data-revela-pronto", "");
+    }
+
     if (calmo) return () => limpar.forEach((f) => f());
+
+    // Capa: a entrada (título palavra por palavra, texto e botões) toca de novo quando a pessoa volta para ela.
+    // Estados: "inicio" (visível ao abrir), "fora" (saiu da tela) e "dentro" (voltou: o CSS reinicia a animação).
+    const capa = document.querySelector<HTMLElement>(".entrada");
+    if (capa) {
+      const olhoCapa = new IntersectionObserver(
+        ([i]) => {
+          if (!capa.dataset.estado) capa.dataset.estado = i.isIntersecting ? "inicio" : "fora";
+          else if (i.isIntersecting && capa.dataset.estado === "fora") capa.dataset.estado = "dentro";
+          else if (!i.isIntersecting) capa.dataset.estado = "fora";
+        },
+        { rootMargin: "0px 0px -10% 0px" },
+      );
+      olhoCapa.observe(capa);
+      limpar.push(() => olhoCapa.disconnect());
+    }
 
     // Ícones animados: só rodam quando a área está na tela.
     const vivos = new IntersectionObserver((itens) => {

@@ -293,7 +293,7 @@ export default function Home() {
             <div className="entrada max-w-3xl">
               <p className="sobretitulo mb-6">Sua oficina de funilaria e pintura em Rio Claro</p>
               <Titulo as="h1" className="font-display font-bold uppercase text-balance" style={{ fontSize: "clamp(2.9rem, 1.2rem + 5.4vw, 6.4rem)", lineHeight: 0.94 }}>
-                Para o seu carro voltar <span className="text-ouro">novo.</span>
+                Para o seu carro voltar <span className="destaque text-ouro">novo.</span>
               </Titulo>
               <p className="lead mt-7 max-w-xl">
                 Desde {oficina.desde}, com agilidade no reparo: do sinistro pelo seguro ao risco no <span className="whitespace-nowrap">para-choque</span>, seu carro fica parado o menor tempo possível.
@@ -332,7 +332,7 @@ export default function Home() {
         {/* Serviços */}
         <section id="servicos" className="relative py-24 sm:py-32">
           <div className="wrap">
-            <div className="max-w-4xl">
+            <div data-grupo className="max-w-4xl">
               <p className="sobretitulo">Nossos serviços</p>
               <Titulo className="titulo mt-5">
                 Do risco ao amassado, <span className="destaque">tudo na mesma oficina.</span>
@@ -341,7 +341,7 @@ export default function Home() {
                 Equipe especialista em funilaria, colorimetria e pintura com acabamento fino, do jeito que seu carro merece.
               </p>
             </div>
-            <ul data-vivo className="mt-14 grid gap-6 md:grid-cols-3">
+            <ul data-vivo data-grupo className="mt-14 grid gap-6 md:grid-cols-3">
               {servicos.map((s) => (
                 <CartaoOficina key={s.titulo} cartao={s}>
                   <a href={linkWhats(`Olá! Quero um orçamento de ${s.titulo.toLowerCase()} para o meu carro.`)} className="link-acao mt-auto pt-5 text-ouro">
@@ -357,7 +357,7 @@ export default function Home() {
         {/* Diferenciais: estrutura da oficina (sem botão de orçamento) */}
         <section id="diferenciais" className="bg-marfim-2 py-24 sm:py-32">
           <div className="wrap">
-            <div className="max-w-4xl">
+            <div data-grupo className="max-w-4xl">
               <p className="sobretitulo">Nossos diferenciais</p>
               <Titulo className="titulo mt-5">
                 Estrutura própria, <span className="destaque">dentro da oficina.</span>
@@ -366,7 +366,7 @@ export default function Home() {
                 A tinta é preparada e acertada na tonalidade exata do seu carro, e a pintura é feita em cabine fechada, longe de impurezas, garantindo um acabamento fino e impecável.
               </p>
             </div>
-            <ul data-vivo className="mt-14 grid gap-6 md:grid-cols-2">
+            <ul data-vivo data-grupo className="mt-14 grid gap-6 md:grid-cols-2">
               {diferenciais.map((d) => (
                 <CartaoOficina key={d.titulo} cartao={d} largo />
               ))}
@@ -377,7 +377,7 @@ export default function Home() {
         {/* Veículos */}
         <section id="veiculos" className="escuro relative overflow-clip bg-noite py-24 text-marfim sm:py-32">
           <div className="wrap">
-            <div>
+            <div data-grupo>
               <p className="sobretitulo">Trabalhos entregues</p>
               <Titulo className="titulo mt-5 max-w-4xl">
                 Veículos que fizeram reparos na <span className="destaque">oficina Belém.</span>
@@ -388,7 +388,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div data-arrastar className="rolagem vitrine mt-6 py-8" tabIndex={0} aria-label="Fotos de veículos reparados">
+          <div data-arrastar data-revela className="rolagem vitrine mt-6 py-8" tabIndex={0} aria-label="Fotos de veículos reparados">
             <div className="rolagem-trilho">
               {[0, 1].map((copia) => (
                 <ul key={copia} aria-hidden={copia === 1} className="flex shrink-0">
@@ -414,7 +414,7 @@ export default function Home() {
         {/* Avaliações: nota à esquerda, comentários em carrossel vertical à direita */}
         <section id="avaliacoes" className="relative overflow-clip bg-marfim-2 py-24 sm:py-32">
           <div className="wrap grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-5">
+            <div data-grupo className="lg:col-span-5">
               <p className="sobretitulo">Avaliações no Google</p>
               <Titulo className="titulo mt-5">
                 Quem conhece, <span className="destaque">recomenda <span className="whitespace-nowrap">a Oficina Belém.</span></span>
@@ -437,7 +437,7 @@ export default function Home() {
               </div>
             </div>
             {avaliacoes.length > 0 && (
-              <div role="region" aria-label="Comentários de clientes no Google" className="carrossel-v lg:col-span-7">
+              <div data-revela role="region" aria-label="Comentários de clientes no Google" className="carrossel-v lg:col-span-7">
                 {/* Celular: uma coluna com todos os comentários. */}
                 <ColunaAvaliacoes itens={avaliacoes} className="sm:hidden" />
                 {/* Computador: duas colunas, uma sobe e a outra desce. */}
@@ -454,13 +454,11 @@ export default function Home() {
         {/* A oficina */}
         <section id="oficina" className="relative overflow-clip py-24 sm:py-32">
           <div className="wrap grid gap-16 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-5">
-              <div>
-                <p className="sobretitulo">A oficina</p>
-                <Titulo className="titulo mt-5" style={{ lineHeight: 1.2 }}>
-                  Tradição em Rio Claro há <span className="destaque">mais de 45 anos.</span>
-                </Titulo>
-              </div>
+            <div data-grupo className="lg:col-span-5">
+              <p className="sobretitulo">A oficina</p>
+              <Titulo className="titulo mt-5" style={{ lineHeight: 1.2 }}>
+                Tradição em Rio Claro há <span className="destaque">mais de 45 anos.</span>
+              </Titulo>
               <p className="lead mt-8">
                 Na Funilaria e Pintura Belém, cada carro que entra pelo portão recebe o mesmo cuidado de sempre.
               </p>
@@ -468,9 +466,9 @@ export default function Home() {
                 Aqui o seu carro faz tudo no mesmo endereço: funilaria, tinta acertada no nosso laboratório, pintura em uma das duas cabines e polimento com cristalização. Atendemos particulares e clientes de diversas seguradoras, sempre com agilidade e acabamento fino.
               </p>
             </div>
-            <div className="lg:col-span-6 lg:col-start-7 lg:flex lg:flex-col">
+            <div data-grupo className="lg:col-span-6 lg:col-start-7 lg:flex lg:flex-col">
               <p className="sobretitulo">Como funciona</p>
-              <ol data-trilha className="trilha mt-8 lg:flex lg:flex-1 lg:flex-col lg:justify-between">
+              <ol data-trilha data-grupo className="trilha mt-8 lg:flex lg:flex-1 lg:flex-col lg:justify-between">
                 {etapas.map(([nome, texto], i) => (
                   <li key={nome} className="etapa relative flex gap-6 pb-12 last:pb-0 lg:pb-0">
                     <span className="etapa-num relative z-10 grid size-12 shrink-0 place-items-center rounded-full border-2 border-ouro-escuro bg-noite font-display text-xl font-bold text-ouro">
@@ -490,10 +488,10 @@ export default function Home() {
         {/* Seguro */}
         <section id="seguro" className="escuro relative overflow-clip bg-noite-2 py-20 text-marfim sm:py-28">
           <div className="wrap flex flex-col items-center text-center">
-            <div data-vivo>
+            <div data-vivo data-revela>
               <Icone nome="escudo" className="size-20 text-ouro sm:size-24" espessura={1.4} />
             </div>
-            <div className="mt-6 flex flex-col items-center">
+            <div data-grupo className="mt-6 flex flex-col items-center">
               <p className="sobretitulo sem-traco">Seguradoras</p>
               <Titulo className="titulo mt-5 max-w-4xl" style={{ fontSize: "clamp(2.2rem, 1.4rem + 2.6vw, 3.8rem)" }}>
                 Tem seguro? <span className="destaque">Somos referenciados,</span> atendendo diversas seguradoras.
@@ -513,7 +511,7 @@ export default function Home() {
         {/* Perguntas */}
         <section id="perguntas" className="py-24 sm:py-32">
           <div className="wrap grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div data-grupo className="lg:col-span-5">
               <p className="sobretitulo">Dúvidas</p>
               <Titulo className="titulo mt-5">
                 Perguntas <span className="destaque">frequentes.</span>
@@ -524,7 +522,7 @@ export default function Home() {
                 <Seta />
               </a>
             </div>
-            <div className="border-t-2 border-noite lg:col-span-7">
+            <div data-grupo className="border-t-2 border-noite lg:col-span-7">
               {perguntas.map(([p, r], i) => (
                 <details key={p} className="pergunta border-b border-linha" open={i === 0}>
                   <summary className="flex min-h-18 cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-xl font-bold uppercase sm:text-2xl">
@@ -543,7 +541,7 @@ export default function Home() {
         {/* Contato */}
         <section id="contato" className="bg-marfim-2 py-24 sm:py-32">
           <div className="wrap">
-            <div>
+            <div data-grupo>
               <p data-vivo className="sobretitulo sem-traco">
                 <Icone nome="pino" className="size-[1.35em]" espessura={2.2} />
                 Onde estamos
@@ -552,7 +550,7 @@ export default function Home() {
                 Na Bela Vista, <span className="destaque">em Rio Claro.</span>
               </Titulo>
             </div>
-            <dl className="mt-14 grid gap-x-10 gap-y-10 border-y border-linha py-10 sm:grid-cols-2 lg:grid-cols-4">
+            <dl data-grupo className="mt-14 grid gap-x-10 gap-y-10 border-y border-linha py-10 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <dt className="campo">Endereço</dt>
                 <dd className="text-lg">
@@ -616,7 +614,7 @@ export default function Home() {
                 </dd>
               </div>
             </dl>
-            <div className="relative mt-10 aspect-[5/3] overflow-hidden rounded-lg border border-linha">
+            <div data-revela className="relative mt-10 aspect-[5/3] overflow-hidden rounded-lg border border-linha">
               <iframe
                 src={oficina.mapa}
                 title="Mapa com a localização da Funilaria Belém"
@@ -629,9 +627,9 @@ export default function Home() {
       </main>
 
       <footer className="escuro relative overflow-clip bg-noite pt-24 pb-24 text-marfim sm:pt-32 sm:pb-0">
-        <div className="wrap text-center">
+        <div data-grupo className="wrap text-center">
           <Titulo className="font-display font-bold uppercase text-balance" style={{ fontSize: "clamp(3rem, 1.4rem + 5vw, 6.5rem)", lineHeight: 0.95 }}>
-            Bateu ou riscou <span className="text-ouro">o carro?</span>
+            Bateu ou riscou <span className="destaque text-ouro">o carro?</span>
           </Titulo>
           <p className="lead mx-auto mt-6 max-w-lg">Fale com a gente, venha tomar um café e fazer a avaliação do seu carro.</p>
           <a href={contato.link} className="botao-ouro mt-10">

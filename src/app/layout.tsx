@@ -27,9 +27,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0b1a2e" };
 
+// Liga as revelações ao rolar (globals.css, "anima") antes da primeira pintura, para não piscar.
+// Não liga se a pessoa pediu menos movimento ou se o navegador não tem IntersectionObserver.
+// Trava de segurança: se Movimento.tsx não confirmar em 4 s, desliga e mostra tudo.
+const ligarRevelacao = `(function(d){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("anima");setTimeout(function(){if(!d.hasAttribute("data-revela-pronto"))d.classList.remove("anima")},4000)})(document.documentElement)`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${corpo.variable} ${titulo.variable} ${condensada.variable}`}>
+    // suppressHydrationWarning: o script abaixo coloca a classe "anima" no <html> antes do React assumir a página.
+    <html lang="pt-BR" className={`${corpo.variable} ${titulo.variable} ${condensada.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: ligarRevelacao }} />
+      </head>
       <body>{children}</body>
     </html>
   );

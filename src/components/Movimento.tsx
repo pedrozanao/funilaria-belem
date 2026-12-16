@@ -56,6 +56,77 @@ export default function Movimento() {
     faixas.forEach((f) => olhoFaixa.observe(f.el));
     limpar.push(() => olhoFaixa.disconnect());
 
+    // Carrossel de veículos: anda sozinho e também dá para arrastar com o mouse ou o dedo.
+    // Se este código não rodar, o CSS continua animando o carrossel (só não arrasta).
+    const carrosseis = [...document.querySelectorAll<HTMLElement>("[data-arrastar]")].flatMap((el) => {
+      const trilho = el.querySelector<HTMLElement>(".rolagem-trilho");
+      return trilho ? [{ el, trilho, x: 0, impulso: 0, arrastando: false, ultimoX: 0, ultimoMov: 0, naTela: true }] : [];
+    });
+    const olhoCarrossel = new IntersectionObserver((itens) => {
+      for (const i of itens) {
+        const c = carrosseis.find((c) => c.el === i.target);
+        if (c) c.naTela = i.isIntersecting;
+      }
+    });
+    for (const c of carrosseis) {
+      olhoCarrossel.observe(c.el);
+      c.el.setAttribute("data-js", "");
+      ouvir(c.el, "pointerdown", (e) => {
+        const ev = e as PointerEvent;
+        if (ev.pointerType === "mouse" && ev.button !== 0) return;
+        c.arrastando = true;
+        c.ultimoX = ev.clientX;
+        c.ultimoMov = performance.now();
+        c.impulso = 0;
+        c.el.setPointerCapture(ev.pointerId);
+        c.el.classList.add("arrastando");
+      });
+      ouvir(c.el, "pointermove", (e) => {
+        if (!c.arrastando) return;
+        const ev = e as PointerEvent;
+        const dx = ev.clientX - c.ultimoX;
+        c.ultimoX = ev.clientX;
+        c.x += dx;
+        c.impulso = dx;
+        c.ultimoMov = performance.now();
+      });
+      const soltar = () => {
+        if (!c.arrastando) return;
+        c.arrastando = false;
+        // Se o dedo/mouse parou antes de soltar, não joga o carrossel.
+        if (performance.now() - c.ultimoMov > 90) c.impulso = 0;
+        c.el.classList.remove("arrastando");
+      };
+      ouvir(c.el, "pointerup", soltar);
+      ouvir(c.el, "pointercancel", soltar);
+      ouvir(c.el, "dragstart", (e) => e.preventDefault());
+    }
+    limpar.push(() => olhoCarrossel.disconnect());
+    let tempoAnterior = performance.now();
+    let quadroCarrossel = 0;
+    const girar = (t: number) => {
+      quadroCarrossel = requestAnimationFrame(girar);
+      const dt = Math.min(t - tempoAnterior, 50) / 1000;
+      tempoAnterior = t;
+      for (const c of carrosseis) {
+        if (!c.naTela) continue;
+        const metade = c.trilho.scrollWidth / 2;
+        if (!metade) continue;
+        if (!c.arrastando) {
+          // Depois de soltar, desliza mais um pouco e volta ao ritmo normal (uma volta a cada 84 s).
+          c.x += c.impulso;
+          c.impulso *= 0.94;
+          if (Math.abs(c.impulso) < 0.1) c.impulso = 0;
+          c.x -= (metade / 84) * dt;
+        }
+        while (c.x <= -metade) c.x += metade;
+        while (c.x > 0) c.x -= metade;
+        c.trilho.style.transform = "translate3d(" + c.x.toFixed(1) + "px,0,0)";
+      }
+    };
+    quadroCarrossel = requestAnimationFrame(girar);
+    limpar.push(() => cancelAnimationFrame(quadroCarrossel));
+
     const trilhas = [...document.querySelectorAll<HTMLElement>("[data-trilha]")];
     for (const t of trilhas) t.setAttribute("data-ligada", "");
 

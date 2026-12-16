@@ -52,6 +52,21 @@ const desenhos = {
       <path d="M18.4 16c1.6.1 2.7-.8 3.3-2-1.6-.1-2.8.6-3.3 2zM19.6 12.3c1.5-.3 2.3-1.3 2.6-2.6-1.5.3-2.4 1.1-2.6 2.6zM19.4 8.8c1.1-.9 1.5-2.1 1.3-3.4-1.2.7-1.7 1.8-1.3 3.4z" />
     </>
   ),
+  pino: (
+    <g className="anim-pino">
+      <path d="M12 21.6c-3.9-3.7-6.6-7.4-6.6-11a6.6 6.6 0 0 1 13.2 0c0 3.6-2.7 7.3-6.6 11z" />
+      <circle cx="12" cy="10.4" r="2.5" />
+    </g>
+  ),
+  telefone: (
+    <path d="M5.2 3.5h3l1.7 4.3-2.2 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2.2 4.3 1.7v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 3.2 5.7a2 2 0 0 1 2-2.2z" />
+  ),
+  email: (
+    <>
+      <rect x="2.5" y="5" width="19" height="14" rx="2" />
+      <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+    </>
+  ),
   seta: <path d="M4 12h15m-5-5 5 5-5 5" />,
   mais: <path d="M12 5v14M5 12h14" />,
   estrela: <path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" />,
@@ -93,6 +108,34 @@ export function IconeGoogle({ className }: { className?: string }) {
       <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" />
       <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z" />
       <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z" />
+    </svg>
+  );
+}
+
+export function IconeFacebook({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={className}>
+      <circle cx="12" cy="12" r="11" fill="#1877F2" />
+      <path fill="#fff" d="M13.5 23v-8.2h2.6l.4-3.1h-3V9.8c0-.9.3-1.5 1.5-1.5h1.6V5.5a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.2H7.6v3.1h2.6V23z" />
+    </svg>
+  );
+}
+
+export function IconeInstagram({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={className}>
+      <defs>
+        <linearGradient id="instagram-cor" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#FEDA75" />
+          <stop offset=".3" stopColor="#FA7E1E" />
+          <stop offset=".6" stopColor="#D62976" />
+          <stop offset="1" stopColor="#4F5BD5" />
+        </linearGradient>
+      </defs>
+      <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#instagram-cor)" />
+      <rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" strokeWidth="1.8" />
+      <circle cx="16.2" cy="7.8" r="1" fill="#fff" />
     </svg>
   );
 }

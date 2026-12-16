@@ -53,10 +53,43 @@ export const oficina = {
   mapa: "https://www.google.com/maps?q=Funilaria+e+Pintura+Bel%C3%A9m,+Rua+8+B,+860,+Rio+Claro&z=18&t=k&hl=pt-BR&output=embed", // t=k abre em satélite
 };
 
-// Comentários copiados do perfil no Google. Só o primeiro nome, sem foto.
-// Aparecem em cards com rolagem infinita na seção de avaliações (de 6 a 12 fica ótimo).
-// Exemplo de linha: { nome: "Maria", texto: "Comentário como foi escrito no Google." },
-export const avaliacoes: { nome: string; texto: string }[] = [];
+// Comentários copiados do perfil no Google em 15/12/2026: os de 4 e 5 estrelas que têm texto
+// (fora "Bom", "OK" e "Ótima", que não dizem nada, as da família Zanão e a do Erik, que tinha crítica). Só o primeiro nome, sem foto; empresas com o nome da conta.
+// Aparecem no carrossel vertical da seção de avaliações, dos comentários mais longos para os mais curtos.
+export const avaliacoes: { nome: string; nota: number; texto: string }[] = [
+  { nome: "Webster", nota: 5, texto: "Oficina de Funilaria de excelência. Profissionais competentes, atenciosos e educados. Os proprietários, sr. Belém e o Cristian, seu filho, dispensam tratamento especial a todos os clientes. Preços de mercado, todavia o deferencial é a qualidade do serviço." },
+  { nome: "Matheus", nota: 5, texto: "Serviço de altíssima qualidade! Levei meu carro para funilaria e pintura e o resultado superou minhas expectativas. Atendimento profissional, prazo cumprido direitinho e o carro saiu impecável, parecia zero. Recomendo muito, empresa séria e de confiança!" },
+  { nome: "Advocacia José Carlos", nota: 5, texto: "Levei meu carro ao Belém e fiquei satisfeito com o atendimento, a qualidade do serviço e o acabamento. O carro foi entregue em boas condições e tudo foi feito com profissionalismo. Já levei e levaria novamente Recomendo!" },
+  { nome: "Allan", nota: 5, texto: "Obrigado a todos os profissionais da funilaria Belém pelo bom serviço prestado no meu carro, desde a negociação, até o prazo de entrega com boa comunicação , agradeço a todos‼recomendo 100%👍👏👏👏" },
+  { nome: "Ricardo", nota: 5, texto: "Fiquei extremamente feliz com o serviço executado no meu carro , serviço de qualidade e capricho, recomendo a funilaria do Belém show de bola 👏👏👏 Obs : Preço justo pelo serviço executado." },
+  { nome: "Valmir", nota: 5, texto: "Atendimento muito bom, restauração completa ficou perfeita no Classic da minha filha e além de tudo entregue antes do prazo estipulado... R E C O M E N D O..." },
+  { nome: "Andreia", nota: 5, texto: "Excelente atendimento e serviço. Desde o início até a entrega do veículo.Muito obrigada. Que Deus continue abençoando vocês!" },
+  { nome: "Rodrigo", nota: 5, texto: "Melhor funilaria e pintura da Região Agilidade, qualidade e ótimo atendimento Preço justo" },
+  { nome: "Luiz", nota: 5, texto: "Fui prontamente e bem atendido. Fiz apenas um orçamento e achei o preço razoável. Gostei." },
+  { nome: "Iara", nota: 5, texto: "O responsavel tem um Ótimo atendimento. Pessoas humanas com abertura para conversa." },
+  { nome: "Márcio", nota: 5, texto: "Ótimos resultados após os serviços!!!!! Excelente qualidade no atendimento!!!!!" },
+  { nome: "Claudio", nota: 4, texto: "Tradicional em rio claro, uma das melhores empresas de funilaria da região." },
+  { nome: "Ivan", nota: 5, texto: "Excelente lugar, profissionalismo honestidade e preços justos, recomendo" },
+  { nome: "Felipe", nota: 5, texto: "Serviço de alta qualidade com preço acessível, super recomendo !!!!" },
+  { nome: "MABE Seguros", nota: 5, texto: "Uma das melhores oficinas de toda região de Rio Claro. Recomento!" },
+  { nome: "Ligia", nota: 5, texto: "Atendimento top e serviço de extrema qualidade! Super recomendo" },
+  { nome: "Antonio", nota: 5, texto: "Pessoal atencioso, profissionais gabaritados, ótimo atendimento" },
+  { nome: "Fotografias P.Z.", nota: 5, texto: "Preço justo, entrega dentro do prazo! Ótimo serviço prestado" },
+  { nome: "Marciana", nota: 5, texto: "Pessoal super atencioso E competente 👍🏼" },
+  { nome: "Fabio", nota: 5, texto: "Uma das melhores funilarias de Rio Claro." },
+  { nome: "José", nota: 5, texto: "Qualidade, bom preço e entrega no prazo!" },
+  { nome: "Natasha", nota: 5, texto: "Atendimento bom e serviço melhor ainda" },
+  { nome: "Marcio", nota: 5, texto: "Qualidade e rapidez nós serviços, 🔝" },
+  { nome: "Heuder", nota: 5, texto: "Serviço top, ótimos profissionais." },
+  { nome: "João", nota: 5, texto: "Serviço bão e rápido. Nota 1000" },
+  { nome: "Fábio", nota: 5, texto: "Profissionais competentes" },
+  { nome: "Mirela", nota: 5, texto: "O melhor de Rio claro" },
+  { nome: "Ari", nota: 4, texto: "Tradição em funilaria" },
+  { nome: "Marcos", nota: 5, texto: "Serviço bom e rápido" },
+  { nome: "Washington", nota: 5, texto: "Recomendo muito bom" },
+  { nome: "Mayara", nota: 5, texto: "Serviço excelente!" },
+  { nome: "Iago", nota: 5, texto: "Ótimo, o trabalho!" },
+];
 
 // Link do WhatsApp com uma mensagem pronta (cada serviço manda a sua).
 export const linkWhats = (mensagem: string) =>

@@ -1,9 +1,10 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
-import type { ReactNode } from "react";
-import { Icone, IconeGoogle, IconeWhatsApp, type NomeIcone } from "@/components/Icone";
+import type { CSSProperties, ReactNode } from "react";
+import { Icone, IconeFacebook, IconeGoogle, IconeInstagram, IconeWhatsApp, type NomeIcone } from "@/components/Icone";
 import Movimento from "@/components/Movimento";
+import Titulo from "@/components/Titulo";
 import { avaliacoes, contatoPrincipal as contato, linkWhats, oficina } from "@/data/oficina";
 
 const menu = [
@@ -122,29 +123,34 @@ function Seta() {
   return <Icone nome="seta" className="seta size-5" espessura={2} />;
 }
 
-// Logo da oficina. No rodapé vai junto com o louro "desde 1980" do letreiro (fundo removido).
+// Logo da oficina com o louro "desde 1980" do letreiro (fundo removido), no cabeçalho e no rodapé.
 function Marca({ rodape = false }: { rodape?: boolean }) {
   if (!rodape)
-    return <Image src="/marca/logo-belem-novo.png" alt="" width={1000} height={285} preload className="h-11 w-auto sm:h-12 lg:h-14" />;
+    return (
+      <span className="flex items-center gap-3 sm:gap-4">
+        <Image src="/marca/louro-1980.png" alt="" width={320} height={264} preload className="h-12 w-auto sm:h-13 lg:h-15" />
+        <Image src="/marca/logo-belem-novo.png" alt="" width={1000} height={285} preload className="h-11 w-auto sm:h-12 lg:h-14" />
+      </span>
+    );
   return (
     <span className="flex items-center justify-center gap-5 sm:gap-7">
-      <Image src="/marca/logo-belem-novo.png" alt="Funilaria e Pintura Belém" width={1000} height={285} className="h-14 w-auto sm:h-20" />
       <Image src="/marca/louro-1980.png" alt="Desde 1980" width={320} height={264} className="h-16 w-auto sm:h-22" />
+      <Image src="/marca/logo-belem-novo.png" alt="Funilaria e Pintura Belém" width={1000} height={285} className="h-14 w-auto sm:h-20" />
     </span>
   );
 }
 
-function Estrelas({ className = "" }: { className?: string }) {
+function Estrelas({ nota = 5, className = "" }: { nota?: number; className?: string }) {
   return (
     <span className={"flex gap-1 " + className}>
       {[0, 1, 2, 3, 4].map((i) => (
-        <Icone key={i} nome="estrela" className="size-full fill-current" espessura={0} />
+        <Icone key={i} nome="estrela" className={"size-full fill-current" + (i < Math.round(nota) ? "" : " opacity-25")} espessura={0} />
       ))}
     </span>
   );
 }
 
-function CartaoOficina({ cartao, numero, largo = false, children }: { cartao: Cartao; numero?: number; largo?: boolean; children?: ReactNode }) {
+function CartaoOficina({ cartao, largo = false, children }: { cartao: Cartao; largo?: boolean; children?: ReactNode }) {
   return (
     <li className="cartao escuro flex flex-col overflow-hidden rounded-lg bg-noite text-marfim">
       <div className={"relative grid gap-1 " + (largo ? "aspect-[16/9] " : "aspect-[4/3] ") + (cartao.fotos.length > 1 ? "grid-cols-2" : "")}>
@@ -159,11 +165,6 @@ function CartaoOficina({ cartao, numero, largo = false, children }: { cartao: Ca
             />
           </div>
         ))}
-        {numero ? (
-          <span className="absolute top-4 right-4 font-display text-xl font-bold text-marfim/90 [text-shadow:0_1px_8px_rgb(0_0_0/.6)]">0{numero}</span>
-        ) : (
-          <span className="absolute top-4 left-4 rounded bg-ouro px-2.5 py-1 font-rotulo text-sm font-bold tracking-[0.08em] text-noite uppercase">Diferencial</span>
-        )}
       </div>
       <div className="relative flex flex-1 flex-col px-6 pt-10 pb-7">
         <span className="absolute -top-7 left-6 grid size-14 place-items-center rounded-md bg-ouro text-noite shadow-lg">
@@ -177,15 +178,19 @@ function CartaoOficina({ cartao, numero, largo = false, children }: { cartao: Ca
   );
 }
 
-function CardAvaliacao({ nome, texto }: { nome: string; texto: string }) {
+type Avaliacao = (typeof avaliacoes)[number];
+
+function CardAvaliacao({ nome, texto, nota }: Avaliacao) {
   return (
-    <li className="mr-5 flex w-[82vw] shrink-0 flex-col gap-5 rounded-lg border border-linha bg-marfim p-7 shadow-[0_18px_40px_-30px_rgb(11_26_46/.5)] sm:w-[25rem]">
+    <li className="mb-5 flex flex-col gap-5 rounded-lg border border-linha bg-marfim p-7 shadow-[0_18px_40px_-30px_rgb(11_26_46/.5)]">
       <div className="flex items-center justify-between">
-        <Estrelas className="h-4 text-ouro-escuro" />
+        <span role="img" aria-label={`${nota} de 5 estrelas`}>
+          <Estrelas nota={nota} className="h-4 text-ouro-escuro" />
+        </span>
         <IconeGoogle className="size-5" />
       </div>
       <p className="text-[1.05rem] leading-relaxed">“{texto}”</p>
-      <div className="mt-auto flex items-center gap-3">
+      <div className="flex items-center gap-3">
         <span className="grid size-10 place-items-center rounded-full bg-noite font-display text-lg font-bold text-ouro">{nome.charAt(0)}</span>
         <span>
           <span className="block font-rotulo text-lg leading-tight font-bold uppercase tracking-[0.04em]">{nome}</span>
@@ -196,9 +201,26 @@ function CardAvaliacao({ nome, texto }: { nome: string; texto: string }) {
   );
 }
 
+// Uma coluna do carrossel vertical. A lista vai duas vezes para o giro não ter emenda.
+function ColunaAvaliacoes({ itens, inverso = false, className = "" }: { itens: Avaliacao[]; inverso?: boolean; className?: string }) {
+  return (
+    <div className={"rolagem-v h-[34rem] sm:h-[40rem] " + className}>
+      <div className={"rolagem-v-trilho" + (inverso ? " inverso" : "")} style={{ "--duracao": `${itens.length * 9}s` } as CSSProperties}>
+        {[0, 1].map((copia) => (
+          <ul key={copia} aria-hidden={copia === 1}>
+            {itens.map((a) => (
+              <CardAvaliacao key={a.nome + a.texto} {...a} />
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
-  const metade = Math.ceil(avaliacoes.length / 2);
-  const linhasAvaliacoes = avaliacoes.length >= 6 ? [avaliacoes.slice(0, metade), avaliacoes.slice(metade)] : [avaliacoes];
+  // Carrossel vertical das avaliações: no computador são duas colunas, uma sobe e a outra desce.
+  const colunas = [avaliacoes.filter((_, i) => i % 2 === 0), avaliacoes.filter((_, i) => i % 2 === 1)];
 
   return (
     <>
@@ -260,7 +282,7 @@ export default function Home() {
 
       <main id="topo">
         {/* Capa: foto da fachada com o texto por cima */}
-        <section className="escuro relative isolate flex min-h-[100svh] items-end overflow-hidden bg-noite pt-18 text-marfim md:items-center lg:pt-20">
+        <section className="escuro relative isolate flex min-h-[100svh] items-end overflow-hidden bg-noite pt-18 text-marfim md:items-center lg:pt-20 [view-timeline:--capa]">
           <div className="capa-foto absolute inset-0 -z-20">
             <Image
               src="/fotos/fachada-belem-3.jpg"
@@ -273,11 +295,11 @@ export default function Home() {
           </div>
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-noite via-noite/85 to-noite/30 md:bg-gradient-to-r md:from-noite md:via-noite/85 md:via-45% md:to-noite/20" aria-hidden="true" />
           <div className="wrap relative py-14 md:py-20">
+            <div className="capa-texto">
             <div className="entrada max-w-3xl">
-              <p className="sobretitulo">Rio Claro · Bela Vista</p>
-              <h1 className="mt-5 font-display font-bold uppercase text-balance" style={{ fontSize: "clamp(2.9rem, 1.2rem + 5.4vw, 6.4rem)", lineHeight: 0.94 }}>
+              <Titulo as="h1" className="font-display font-bold uppercase text-balance" style={{ fontSize: "clamp(2.9rem, 1.2rem + 5.4vw, 6.4rem)", lineHeight: 0.94 }}>
                 Funilaria e pintura para o seu carro voltar <span className="text-ouro">inteiro.</span>
-              </h1>
+              </Titulo>
               <p className="lead mt-7 max-w-xl">
                 Desde {oficina.desde}. Batida, risco ou amassado, para particulares e clientes de diversas seguradoras, com parcelamento no cartão.
               </p>
@@ -291,6 +313,7 @@ export default function Home() {
                   <Seta />
                 </a>
               </div>
+            </div>
             </div>
           </div>
         </section>
@@ -314,20 +337,18 @@ export default function Home() {
         {/* Serviços */}
         <section id="servicos" className="relative py-24 sm:py-32">
           <div className="wrap">
-            <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-7">
-                <p className="sobretitulo">Nossos serviços</p>
-                <h2 className="titulo mt-5">
-                  Do risco à batida forte, <span className="destaque">tudo na mesma oficina.</span>
-                </h2>
-              </div>
-              <p className="lead lg:col-span-4 lg:col-start-9">
+            <div className="max-w-4xl">
+              <p className="sobretitulo">Nossos serviços</p>
+              <Titulo className="titulo mt-5">
+                Do risco à batida forte, <span className="destaque">tudo na mesma oficina.</span>
+              </Titulo>
+              <p className="lead mt-6 max-w-2xl">
                 Funilaria, tinta preparada aqui, pintura em cabine e acabamento. Seu carro não passa de mão em mão.
               </p>
             </div>
             <ul data-vivo className="mt-14 grid gap-6 md:grid-cols-3">
-              {servicos.map((s, i) => (
-                <CartaoOficina key={s.titulo} cartao={s} numero={i + 1}>
+              {servicos.map((s) => (
+                <CartaoOficina key={s.titulo} cartao={s}>
                   <a href={linkWhats(`Olá! Quero um orçamento de ${s.titulo.toLowerCase()} para o meu carro.`)} className="link-acao mt-auto pt-5 text-ouro">
                     Orçar este serviço
                     <Seta />
@@ -341,14 +362,12 @@ export default function Home() {
         {/* Diferenciais: estrutura da oficina (sem botão de orçamento) */}
         <section id="diferenciais" className="bg-marfim-2 py-24 sm:py-32">
           <div className="wrap">
-            <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-7">
-                <p className="sobretitulo">Nossos diferenciais</p>
-                <h2 className="titulo mt-5">
-                  Estrutura própria, <span className="destaque">dentro da oficina.</span>
-                </h2>
-              </div>
-              <p className="lead lg:col-span-4 lg:col-start-9">
+            <div className="max-w-4xl">
+              <p className="sobretitulo">Nossos diferenciais</p>
+              <Titulo className="titulo mt-5">
+                Estrutura própria, <span className="destaque">dentro da oficina.</span>
+              </Titulo>
+              <p className="lead mt-6 max-w-2xl">
                 A tinta é preparada aqui e o carro é pintado em cabine fechada, sem sair da Belém.
               </p>
             </div>
@@ -361,22 +380,20 @@ export default function Home() {
         </section>
 
         {/* Veículos */}
-        <section id="veiculos" className="escuro relative overflow-hidden bg-noite py-24 text-marfim sm:py-32">
+        <section id="veiculos" className="escuro relative overflow-clip bg-noite py-24 text-marfim sm:py-32">
           <div className="wrap">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <p className="sobretitulo">Trabalhos entregues</p>
-                <h2 className="titulo mt-5 max-w-4xl">
-                  Veículos que fizeram reparos na <span className="destaque">oficina Belém.</span>
-                </h2>
-              </div>
-              <a href={contato.link} className="link-acao text-ouro">
+            <div>
+              <p className="sobretitulo">Trabalhos entregues</p>
+              <Titulo className="titulo mt-5 max-w-4xl">
+                Veículos que fizeram reparos na <span className="destaque">oficina Belém.</span>
+              </Titulo>
+              <a href={contato.link} className="botao-ouro mt-8">
+                <IconeWhatsApp className="size-6" />
                 Quero o meu assim
-                <Seta />
               </a>
             </div>
           </div>
-          <div className="rolagem mt-14" tabIndex={0} aria-label="Fotos de veículos reparados">
+          <div data-arrastar className="rolagem vitrine mt-6 py-8" tabIndex={0} aria-label="Fotos de veículos reparados">
             <div className="rolagem-trilho">
               {[0, 1].map((copia) => (
                 <ul key={copia} aria-hidden={copia === 1} className="flex shrink-0">
@@ -399,17 +416,15 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Avaliações */}
-        <section id="avaliacoes" className="relative overflow-hidden bg-marfim-2 py-24 sm:py-32">
-          <div className="wrap">
-            <div className="grid items-end gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <p className="sobretitulo">Avaliações no Google</p>
-                <h2 className="titulo mt-5">
-                  Quem conhece, <span className="destaque">recomenda a Oficina Belém.</span>
-                </h2>
-              </div>
-              <div className="flex items-center gap-6 lg:col-span-5 lg:justify-end">
+        {/* Avaliações: nota à esquerda, comentários em carrossel vertical à direita */}
+        <section id="avaliacoes" className="relative overflow-clip bg-marfim-2 py-24 sm:py-32">
+          <div className="wrap grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-5">
+              <p className="sobretitulo">Avaliações no Google</p>
+              <Titulo className="titulo mt-5">
+                Quem conhece, <span className="destaque">recomenda <span className="whitespace-nowrap">a Oficina Belém.</span></span>
+              </Titulo>
+              <div className="mt-10 flex items-center gap-6">
                 <p className="font-display text-8xl leading-none font-bold sm:text-9xl">{oficina.notaGoogle}</p>
                 <div>
                   <span role="img" aria-label={`Nota ${oficina.notaGoogle} de 5`}>
@@ -426,35 +441,30 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </div>
-          {avaliacoes.length > 0 && (
-            <div className="mt-14 flex flex-col gap-5">
-              {linhasAvaliacoes.map((linha, n) => (
-                <div key={n} className="rolagem py-4" tabIndex={0} aria-label={n === 0 ? "Comentários de clientes" : "Mais comentários de clientes"}>
-                  <div className={"rolagem-trilho [animation-duration:60s]" + (n === 1 ? " inverso" : "")}>
-                    {[0, 1].map((copia) => (
-                      <ul key={copia} aria-hidden={copia === 1} className="flex shrink-0 items-stretch">
-                        {linha.map((a) => (
-                          <CardAvaliacao key={a.nome + a.texto} nome={a.nome} texto={a.texto} />
-                        ))}
-                      </ul>
-                    ))}
-                  </div>
+            {avaliacoes.length > 0 && (
+              <div role="region" aria-label="Comentários de clientes no Google" className="carrossel-v lg:col-span-7">
+                {/* Celular: uma coluna com todos os comentários. */}
+                <ColunaAvaliacoes itens={avaliacoes} className="sm:hidden" />
+                {/* Computador: duas colunas, uma sobe e a outra desce. */}
+                <div className="hidden gap-5 sm:grid sm:grid-cols-2">
+                  {colunas.map((coluna, n) => (
+                    <ColunaAvaliacoes key={n} itens={coluna} inverso={n === 1} />
+                  ))}
                 </div>
-              ))}
-            </div>
-          )}
+              </div>
+            )}
+          </div>
         </section>
 
         {/* A oficina */}
-        <section id="oficina" className="relative overflow-hidden py-24 sm:py-32">
+        <section id="oficina" className="relative overflow-clip py-24 sm:py-32">
           <div className="wrap grid gap-16 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
               <div>
                 <p className="sobretitulo">A oficina</p>
-                <h2 className="titulo mt-5">
+                <Titulo className="titulo mt-5">
                   Cuidando de carros em Rio Claro <span className="destaque">desde {oficina.desde}.</span>
-                </h2>
+                </Titulo>
               </div>
               <p className="lead mt-8">
                 A Funilaria e Pintura Belém fica na Bela Vista e reúne funilaria, preparação de tinta, pintura e acabamento no mesmo endereço. Seu carro não precisa passar por várias oficinas até ficar pronto.
@@ -476,11 +486,11 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div className="lg:col-span-5 lg:col-start-8">
+            <div className="lg:col-span-5 lg:col-start-8 lg:flex lg:flex-col">
               <p className="sobretitulo">Como funciona</p>
-              <ol data-trilha className="trilha mt-8">
+              <ol data-trilha className="trilha mt-8 lg:flex lg:flex-1 lg:flex-col lg:justify-between">
                 {etapas.map(([nome, texto], i) => (
-                  <li key={nome} className="etapa relative flex gap-6 pb-12 last:pb-0">
+                  <li key={nome} className="etapa relative flex gap-6 pb-12 last:pb-0 lg:pb-0">
                     <span className="etapa-num relative z-10 grid size-12 shrink-0 place-items-center rounded-full border-2 border-ouro-escuro bg-noite font-display text-xl font-bold text-ouro">
                       {i + 1}
                     </span>
@@ -496,16 +506,16 @@ export default function Home() {
         </section>
 
         {/* Seguro */}
-        <section id="seguro" className="escuro relative overflow-hidden bg-noite-2 py-20 text-marfim sm:py-28">
-          <div className="wrap grid items-center gap-10 lg:grid-cols-12">
-            <div data-vivo className="hidden lg:col-span-2 lg:block">
-              <Icone nome="escudo" className="size-36 text-ouro" espessura={1.3} />
+        <section id="seguro" className="escuro relative overflow-clip bg-noite-2 py-20 text-marfim sm:py-28">
+          <div className="wrap flex flex-col items-center text-center">
+            <div data-vivo>
+              <Icone nome="escudo" className="size-20 text-ouro sm:size-24" espessura={1.4} />
             </div>
-            <div className="lg:col-span-10">
-              <p className="sobretitulo">Seguradoras</p>
-              <h2 className="titulo mt-5" style={{ fontSize: "clamp(2.2rem, 1.4rem + 2.6vw, 3.8rem)" }}>
+            <div className="mt-6 flex flex-col items-center">
+              <p className="sobretitulo sem-traco">Seguradoras</p>
+              <Titulo className="titulo mt-5 max-w-4xl" style={{ fontSize: "clamp(2.2rem, 1.4rem + 2.6vw, 3.8rem)" }}>
                 Tem seguro? <span className="destaque">Somos referenciados,</span> atendendo diversas seguradoras.
-              </h2>
+              </Titulo>
               <p className="lead mt-5">Cuidamos do reparo do sinistro do começo à entrega.</p>
               <a
                 href={linkWhats("Olá! Tenho seguro e quero fazer o reparo do meu carro na Belém.")}
@@ -523,9 +533,9 @@ export default function Home() {
           <div className="wrap grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="sobretitulo">Dúvidas</p>
-              <h2 className="titulo mt-5">
+              <Titulo className="titulo mt-5">
                 Perguntas <span className="destaque">frequentes.</span>
-              </h2>
+              </Titulo>
               <p className="lead mt-6 max-w-md">Não achou a sua? Mande no WhatsApp que a gente responde.</p>
               <a href={linkWhats("Olá! Tenho uma dúvida sobre o meu carro.")} className="link-acao mt-4 text-ouro-escuro">
                 Perguntar no WhatsApp
@@ -552,98 +562,96 @@ export default function Home() {
         <section id="contato" className="bg-marfim-2 py-24 sm:py-32">
           <div className="wrap">
             <div>
-              <p className="sobretitulo">Onde estamos</p>
-              <h2 className="titulo mt-5">
+              <p data-vivo className="sobretitulo sem-traco">
+                <Icone nome="pino" className="size-[1.35em]" espessura={2.2} />
+                Onde estamos
+              </p>
+              <Titulo className="titulo mt-5">
                 Na Bela Vista, <span className="destaque">em Rio Claro.</span>
-              </h2>
+              </Titulo>
             </div>
-            <div className="mt-14 grid gap-10 lg:grid-cols-12">
-              <dl className="divide-y divide-linha border-y border-linha lg:col-span-5 [&>div]:py-6">
-                <div>
-                  <dt className="campo">Endereço</dt>
-                  <dd className="text-lg">
-                    {oficina.endereco}
-                    <br />
-                    {oficina.cidade} · CEP {oficina.cep}
+            <dl className="mt-14 grid gap-x-10 gap-y-10 border-y border-linha py-10 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <dt className="campo">Endereço</dt>
+                <dd className="text-lg">
+                  {oficina.endereco}
+                  <br />
+                  {oficina.cidade} · CEP {oficina.cep}
+                </dd>
+                <dd className="mt-2">
+                  <a href={oficina.rotas} className="link-acao text-ouro-escuro" {...externo}>
+                    Traçar rota <Seta />
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="campo">Horário</dt>
+                {oficina.horario.map((h) => (
+                  <dd key={h.dias} className="mb-2 last:mb-0">
+                    <span className="block font-semibold">{h.dias}</span>
+                    <span className="text-suave">{h.horas}</span>
                   </dd>
-                  <dd className="mt-2">
-                    <a href={oficina.rotas} className="link-acao text-ouro-escuro" {...externo}>
-                      Traçar rota <Seta />
+                ))}
+              </div>
+              <div>
+                <dt className="campo">WhatsApp</dt>
+                <dd>
+                  <a href={contato.link} className="inline-flex min-h-11 items-center gap-2.5 text-lg font-medium">
+                    <IconeWhatsApp className="size-5 text-whats" />
+                    <span className="traco">{oficina.whatsappExibicao}</span>
+                  </a>
+                </dd>
+                <dt className="campo mt-5">Telefone fixo</dt>
+                {oficina.telefones.map((t) => (
+                  <dd key={t.link}>
+                    <a href={t.link} className="inline-flex min-h-11 items-center gap-2.5 text-lg font-medium">
+                      <Icone nome="telefone" className="size-5 text-ouro-escuro" espessura={1.9} />
+                      <span className="traco">{t.exibicao}</span>
                     </a>
                   </dd>
-                </div>
-                <div>
-                  <dt className="campo">Horário</dt>
-                  {oficina.horario.map((h) => (
-                    <dd key={h.dias} className="mb-2 last:mb-0">
-                      <span className="block font-semibold">{h.dias}</span>
-                      <span className="text-suave">{h.horas}</span>
-                    </dd>
-                  ))}
-                </div>
-                <div className="grid gap-6 sm:grid-cols-2">
-                  <div>
-                    <dt className="campo">WhatsApp</dt>
-                    <dd>
-                      <a href={contato.link} className="traco inline-flex min-h-11 items-center text-lg font-medium">
-                        {oficina.whatsappExibicao}
-                      </a>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="campo">Telefone fixo</dt>
-                    {oficina.telefones.map((t) => (
-                      <dd key={t.link}>
-                        <a href={t.link} className="traco inline-flex min-h-11 items-center text-lg font-medium">
-                          {t.exibicao}
-                        </a>
-                      </dd>
-                    ))}
-                  </div>
-                </div>
-                <div className="grid gap-6 sm:grid-cols-2">
-                  <div>
-                    <dt className="campo">E-mail</dt>
-                    <dd>
-                      <a href={`mailto:${oficina.email}`} className="traco inline-flex min-h-11 items-center break-all">
-                        {oficina.email}
-                      </a>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="campo">Redes sociais</dt>
-                    <dd className="flex gap-6">
-                      <a href={oficina.facebook} className="traco inline-flex min-h-11 items-center" {...externo}>
-                        Facebook
-                      </a>
-                      {oficina.instagram && (
-                        <a href={oficina.instagram} className="traco inline-flex min-h-11 items-center" {...externo}>
-                          Instagram
-                        </a>
-                      )}
-                    </dd>
-                  </div>
-                </div>
-              </dl>
-              <div className="relative min-h-[26rem] overflow-hidden rounded-lg border border-linha lg:col-span-7">
-                <iframe
-                  src={oficina.mapa}
-                  title="Mapa com a localização da Funilaria Belém"
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full border-0"
-                />
+                ))}
               </div>
+              <div>
+                <dt className="campo">E-mail</dt>
+                <dd>
+                  <a href={`mailto:${oficina.email}`} className="inline-flex min-h-11 items-center gap-2.5 break-all">
+                    <Icone nome="email" className="size-5 shrink-0 text-ouro-escuro" espessura={1.9} />
+                    <span className="traco">{oficina.email}</span>
+                  </a>
+                </dd>
+                <dt className="campo mt-5">Redes sociais</dt>
+                <dd className="flex gap-6">
+                  <a href={oficina.facebook} className="inline-flex min-h-11 items-center gap-2" {...externo}>
+                    <IconeFacebook className="size-5" />
+                    <span className="traco">Facebook</span>
+                  </a>
+                  {oficina.instagram && (
+                    <a href={oficina.instagram} className="inline-flex min-h-11 items-center gap-2" {...externo}>
+                      <IconeInstagram className="size-5" />
+                      <span className="traco">Instagram</span>
+                    </a>
+                  )}
+                </dd>
+              </div>
+            </dl>
+            <div className="relative mt-10 aspect-[5/3] overflow-hidden rounded-lg border border-linha">
+              <iframe
+                src={oficina.mapa}
+                title="Mapa com a localização da Funilaria Belém"
+                loading="lazy"
+                className="absolute inset-0 h-full w-full border-0"
+              />
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="escuro relative overflow-hidden bg-noite pt-24 pb-24 text-marfim sm:pt-32 sm:pb-0">
+      <footer className="escuro relative overflow-clip bg-noite pt-24 pb-24 text-marfim sm:pt-32 sm:pb-0">
         <div className="wrap text-center">
           <p className="sobretitulo">Orçamento</p>
-          <h2 className="mt-5 font-display font-bold uppercase text-balance" style={{ fontSize: "clamp(3rem, 1.4rem + 5vw, 6.5rem)", lineHeight: 0.95 }}>
+          <Titulo className="mt-5 font-display font-bold uppercase text-balance" style={{ fontSize: "clamp(3rem, 1.4rem + 5vw, 6.5rem)", lineHeight: 0.95 }}>
             Bateu ou riscou <span className="text-ouro">o carro?</span>
-          </h2>
+          </Titulo>
           <p className="lead mx-auto mt-6 max-w-lg">Fale com a gente e traga o carro para uma avaliação.</p>
           <a href={contato.link} className="botao-ouro mt-10">
             <IconeWhatsApp className="size-6" />

@@ -118,19 +118,18 @@ function Seta() {
 }
 
 // Logo da oficina com o louro "desde 1980" do letreiro (fundo removido), no cabeçalho e no rodapé.
+// Logo nova (louro "desde 1980" + nome), uma imagem só. No header o link em volta já diz o nome.
 function Marca({ rodape = false }: { rodape?: boolean }) {
   if (!rodape)
-    return (
-      <span className="flex items-center gap-3 sm:gap-4">
-        <Image src="/marca/louro-1980.png" alt="" width={320} height={264} preload className="h-12 w-auto sm:h-13 lg:h-15" />
-        <Image src="/marca/logo-belem-novo.png" alt="" width={1000} height={285} preload className="h-11 w-auto sm:h-12 lg:h-14" />
-      </span>
-    );
+    return <Image src="/marca/logo-belem-2026.png" alt="" width={1400} height={392} preload className="h-13 w-auto sm:h-14 lg:h-16" />;
   return (
-    <span className="flex items-center justify-center gap-5 sm:gap-7">
-      <Image src="/marca/louro-1980.png" alt="Desde 1980" width={320} height={264} className="h-16 w-auto sm:h-22" />
-      <Image src="/marca/logo-belem-novo.png" alt="Funilaria e Pintura Belém" width={1000} height={285} className="h-14 w-auto sm:h-20" />
-    </span>
+    <Image
+      src="/marca/logo-belem-2026.png"
+      alt="Funilaria e Pintura Belém, desde 1980"
+      width={1400}
+      height={392}
+      className="mx-auto h-22 w-auto sm:h-30"
+    />
   );
 }
 

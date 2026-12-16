@@ -15,12 +15,6 @@ const menu = [
   ["Contato", "#contato"],
 ];
 
-const estrutura: [NomeIcone, string, string][] = [
-  ["pistola", "2 cabines de pintura", "Retoques e pintura completa em ambiente fechado, protegido da poeira."],
-  ["gota", "Laboratório de tintas", "A cor do seu carro é preparada e conferida aqui na oficina."],
-  ["martelo", "Funilaria artesanal", "Recuperação e união da chapa com controle de calor."],
-  ["escudo", "Atendimento a seguro", "Somos oficina referenciada e cuidamos do reparo do sinistro."],
-];
 
 // Faixa que corre com a rolagem.
 const faixa: [NomeIcone, string][] = [
@@ -56,21 +50,21 @@ const servicos: Cartao[] = [
     icone: "martelo",
     fotos: ["/fotos/servicos/funilaria-solda.jpg"],
     alt: "Funileiro trabalhando na lataria de um carro",
-    texto: "Recuperação da lataria, de pequenos amassados a danos de batida.",
+    texto: "Recuperação de lataria, solda e alinhamento de peças, garantindo um ajuste preciso e perfeito em cada encaixe. Amassados e deformações corrigidos sem deixar marca.",
   },
   {
     titulo: "Pintura em cabine",
     icone: "pistola",
     fotos: ["/fotos/servicos/pintura-cabine.jpg"],
     alt: "Pintor aplicando tinta em um carro dentro da cabine de pintura",
-    texto: "Retoques e pintura completa em ambiente protegido da poeira, com acabamento em verniz.",
+    texto: "Preparação completa da superfície, pintura e verniz em cabine fechada, protegida da poeira, para um acabamento fino e cheio de brilho. Cor acertada no laboratório, igual à original.",
   },
   {
     titulo: "Polimento com cristalização",
     icone: "brilho",
-    fotos: ["/fotos/servicos/polimento-politriz.jpg"],
+    fotos: ["/fotos/servicos/polimento-cristalizacao.jpg"],
     alt: "Polimento da pintura de um carro azul com politriz",
-    texto: "Devolve o brilho, reduz riscos superficiais e protege a pintura por mais tempo.",
+    texto: "Polimento técnico em etapas de corte, refino e lustro, que remove riscos leves, manchas e opacidade e devolve o brilho de fábrica. A cristalização sela a pintura e protege o brilho.",
   },
 ];
 
@@ -81,7 +75,7 @@ const diferenciais: Cartao[] = [
     icone: "gota",
     fotos: ["/fotos/servicos/laboratorio-tintas.jpg"],
     alt: "Laboratório de tintas da Funilaria Belém, com a máquina de tintas e a balança de precisão",
-    texto: "A cor do seu carro é preparada e conferida na própria oficina, antes de ir para a cabine.",
+    texto: "A partir da fórmula da cor original, os pigmentos são dosados e ajustados até chegar à tonalidade exata do seu carro. A cor é conferida antes de ir para a cabine.",
     posicao: "object-[50%_30%]",
   },
   {
@@ -89,32 +83,32 @@ const diferenciais: Cartao[] = [
     icone: "pistola",
     fotos: ["/fotos/cabines/cabine-1.jpg", "/fotos/cabines/cabine-2.jpg"],
     alt: "Cabine de pintura da Funilaria Belém",
-    texto: "Pintura feita em ambiente fechado, iluminado e protegido da poeira.",
+    texto: "Ambiente fechado, bem iluminado e protegido da poeira. Com duas cabines, um carro não precisa esperar o outro: entregamos com mais rapidez, sem abrir mão da maestria no acabamento.",
   },
 ];
 
 const etapas = [
-  ["Avaliação", "Olhamos o dano no carro e explicamos o que precisa ser feito."],
-  ["Orçamento", "Você recebe o valor antes de o serviço começar. Com seguro, tratamos do sinistro."],
-  ["Reparo e pintura", "Funilaria e pintura em cabine, dentro da própria oficina."],
-  ["Entrega", "Conferimos o acabamento com você na hora de buscar o carro."],
+  ["Avaliação", "Você traz o carro e avaliamos o dano de perto. Explicamos o que precisa ser feito e tiramos todas as suas dúvidas."],
+  ["Orçamento", "Você recebe o valor antes de qualquer serviço começar. Se for pelo seguro, cuidamos da vistoria e de todo o processo com a seguradora."],
+  ["Reparo e pintura", "Funilaria, preparação da superfície, tinta acertada no laboratório e pintura em cabine fechada, tudo dentro da própria oficina."],
+  ["Entrega", "Fazemos a revisão final do acabamento e conferimos tudo junto com você na hora de buscar o carro."],
 ];
 
 // Só respostas com informações confirmadas da oficina.
 const perguntas = [
   [
     "Vocês atendem serviço particular e de seguro?",
-    "Sim, os dois. Atendemos clientes particulares e de diversas seguradoras. No seguro, somos oficina referenciada e cuidamos do reparo do sinistro, da avaliação até a entrega do carro.",
+    "Sim. Atendemos serviços particulares e sinistros de diversas seguradoras, seja do segurado ou de terceiros. Como oficina referenciada, acompanhamos todo o processo junto à seguradora, da vistoria à entrega do veículo.",
   ],
   [
     "Preciso agendar para fazer um orçamento ou vistoria?",
-    "Não. É só passar na oficina em horário comercial, na Bela Vista, que a gente olha o seu carro.",
+    "Para orçamento, não é preciso agendar: basta trazer o veículo à oficina em horário comercial. Para vistoria, compareça com o veículo no dia agendado, também em horário comercial, e realizamos a vistoria na hora.",
   ],
   [
     "A cor da pintura fica igual à do carro?",
-    "A tinta é preparada e conferida no nosso laboratório de tintas, aqui na oficina, antes de o carro entrar na cabine de pintura.",
+    "Sim. A tinta é formulada a partir da cor original do veículo e ajustada em nosso laboratório até atingir a tonalidade exata, garantindo uniformidade com o restante da pintura.",
   ],
-  ["Quais são as formas de pagamento?", `Aceitamos ${oficina.pagamentos.slice(0, -1).join(", ")} e ${oficina.pagamentos.at(-1)}.`],
+  ["Quais são as formas de pagamento?", "Aceitamos dinheiro, Pix e cartões de débito e crédito. No crédito, as condições de parcelamento são informadas junto com o orçamento."],
 ];
 
 const externo = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -167,7 +161,7 @@ function CartaoOficina({ cartao, largo = false, children }: { cartao: Cartao; la
         ))}
       </div>
       <div className="relative flex flex-1 flex-col px-6 pt-10 pb-7">
-        <span className="absolute -top-7 left-6 grid size-14 place-items-center rounded-md bg-ouro text-noite shadow-lg">
+        <span className="cartao-icone absolute -top-7 left-6 grid size-14 place-items-center rounded-md bg-ouro text-noite shadow-lg">
           <Icone nome={cartao.icone} className="size-8" espessura={1.9} />
         </span>
         <h3 className="font-display text-[1.7rem] leading-tight font-bold uppercase">{cartao.titulo}</h3>
@@ -229,12 +223,12 @@ export default function Home() {
 
       <header className="escuro fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-noite text-marfim">
         <div className="wrap flex h-18 items-center justify-between gap-6 lg:h-20">
-          <a href="#topo" aria-label="Funilaria e Pintura Belém, início" className="flex min-h-11 items-center">
+          <a href="#topo" aria-label="Funilaria e Pintura Belém, início" className="marca-link flex min-h-11 items-center">
             <Marca />
           </a>
           <nav aria-label="Principal" className="hidden gap-8 lg:flex">
             {menu.map(([nome, href]) => (
-              <a key={href} href={href} className="traco font-rotulo text-[1.05rem] font-semibold uppercase tracking-[0.08em] text-marfim/80 transition-colors hover:text-ouro">
+              <a key={href} href={href} className="traco menu-link font-rotulo text-[1.05rem] font-semibold uppercase tracking-[0.08em] text-marfim/80 hover:text-ouro">
                 {nome}
               </a>
             ))}
@@ -247,7 +241,7 @@ export default function Home() {
             <details data-menu className="group lg:hidden">
               <summary
                 aria-label="Abrir menu"
-                className="grid size-11 cursor-pointer list-none place-items-center rounded-md border-2 border-white/25 [&::-webkit-details-marker]:hidden"
+                className="menu-botao grid size-11 cursor-pointer list-none place-items-center rounded-md border-2 border-white/25 [&::-webkit-details-marker]:hidden"
               >
                 <span className="flex w-5 flex-col gap-1.5">
                   <span className="h-0.5 bg-current transition group-open:translate-y-[4px] group-open:rotate-45" />
@@ -297,11 +291,12 @@ export default function Home() {
           <div className="wrap relative py-14 md:py-20">
             <div className="capa-texto">
             <div className="entrada max-w-3xl">
+              <p className="sobretitulo mb-6">Sua oficina de funilaria e pintura em Rio Claro</p>
               <Titulo as="h1" className="font-display font-bold uppercase text-balance" style={{ fontSize: "clamp(2.9rem, 1.2rem + 5.4vw, 6.4rem)", lineHeight: 0.94 }}>
-                Funilaria e pintura para o seu carro voltar <span className="text-ouro">inteiro.</span>
+                Para o seu carro voltar <span className="text-ouro">novo.</span>
               </Titulo>
               <p className="lead mt-7 max-w-xl">
-                Desde {oficina.desde}. Batida, risco ou amassado, para particulares e clientes de diversas seguradoras, com parcelamento no cartão.
+                Desde {oficina.desde}, com agilidade no reparo: do sinistro pelo seguro ao risco no <span className="whitespace-nowrap">para-choque</span>, seu carro fica parado o menor tempo possível.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
                 <a href={contato.link} className="botao-ouro">
@@ -340,10 +335,10 @@ export default function Home() {
             <div className="max-w-4xl">
               <p className="sobretitulo">Nossos serviços</p>
               <Titulo className="titulo mt-5">
-                Do risco à batida forte, <span className="destaque">tudo na mesma oficina.</span>
+                Do risco ao amassado, <span className="destaque">tudo na mesma oficina.</span>
               </Titulo>
-              <p className="lead mt-6 max-w-2xl">
-                Funilaria, tinta preparada aqui, pintura em cabine e acabamento. Seu carro não passa de mão em mão.
+              <p className="lead mt-6 max-w-3xl">
+                Equipe especialista em funilaria, colorimetria e pintura com acabamento fino, do jeito que seu carro merece.
               </p>
             </div>
             <ul data-vivo className="mt-14 grid gap-6 md:grid-cols-3">
@@ -368,7 +363,7 @@ export default function Home() {
                 Estrutura própria, <span className="destaque">dentro da oficina.</span>
               </Titulo>
               <p className="lead mt-6 max-w-2xl">
-                A tinta é preparada aqui e o carro é pintado em cabine fechada, sem sair da Belém.
+                A tinta é preparada e acertada na tonalidade exata do seu carro, e a pintura é feita em cabine fechada, longe de impurezas, garantindo um acabamento fino e impecável.
               </p>
             </div>
             <ul data-vivo className="mt-14 grid gap-6 md:grid-cols-2">
@@ -459,34 +454,21 @@ export default function Home() {
         {/* A oficina */}
         <section id="oficina" className="relative overflow-clip py-24 sm:py-32">
           <div className="wrap grid gap-16 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-5">
               <div>
                 <p className="sobretitulo">A oficina</p>
-                <Titulo className="titulo mt-5">
-                  Cuidando de carros em Rio Claro <span className="destaque">desde {oficina.desde}.</span>
+                <Titulo className="titulo mt-5" style={{ lineHeight: 1.2 }}>
+                  Tradição em Rio Claro há <span className="destaque">mais de 45 anos.</span>
                 </Titulo>
               </div>
               <p className="lead mt-8">
-                A Funilaria e Pintura Belém fica na Bela Vista e reúne funilaria, preparação de tinta, pintura e acabamento no mesmo endereço. Seu carro não precisa passar por várias oficinas até ficar pronto.
+                Na Funilaria e Pintura Belém, cada carro que entra pelo portão recebe o mesmo cuidado de sempre.
               </p>
               <p className="lead mt-4">
-                Atendemos particulares e clientes de seguradoras, e você sabe o que vai ser feito no seu carro em cada etapa.
+                Aqui o seu carro faz tudo no mesmo endereço: funilaria, tinta acertada no nosso laboratório, pintura em uma das duas cabines e polimento com cristalização. Atendemos particulares e clientes de diversas seguradoras, sempre com agilidade e acabamento fino.
               </p>
-              <ul data-vivo className="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2">
-                {estrutura.map(([icone, nome, texto]) => (
-                  <li key={nome} className="item flex gap-4">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-md bg-noite text-ouro">
-                      <Icone nome={icone} className="size-7" espessura={1.8} />
-                    </span>
-                    <span>
-                      <strong className="block font-display text-xl font-bold uppercase">{nome}</strong>
-                      <span className="mt-1 block leading-relaxed text-suave">{texto}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
             </div>
-            <div className="lg:col-span-5 lg:col-start-8 lg:flex lg:flex-col">
+            <div className="lg:col-span-6 lg:col-start-7 lg:flex lg:flex-col">
               <p className="sobretitulo">Como funciona</p>
               <ol data-trilha className="trilha mt-8 lg:flex lg:flex-1 lg:flex-col lg:justify-between">
                 {etapas.map(([nome, texto], i) => (
@@ -648,11 +630,10 @@ export default function Home() {
 
       <footer className="escuro relative overflow-clip bg-noite pt-24 pb-24 text-marfim sm:pt-32 sm:pb-0">
         <div className="wrap text-center">
-          <p className="sobretitulo">Orçamento</p>
-          <Titulo className="mt-5 font-display font-bold uppercase text-balance" style={{ fontSize: "clamp(3rem, 1.4rem + 5vw, 6.5rem)", lineHeight: 0.95 }}>
+          <Titulo className="font-display font-bold uppercase text-balance" style={{ fontSize: "clamp(3rem, 1.4rem + 5vw, 6.5rem)", lineHeight: 0.95 }}>
             Bateu ou riscou <span className="text-ouro">o carro?</span>
           </Titulo>
-          <p className="lead mx-auto mt-6 max-w-lg">Fale com a gente e traga o carro para uma avaliação.</p>
+          <p className="lead mx-auto mt-6 max-w-lg">Fale com a gente, venha tomar um café e fazer a avaliação do seu carro.</p>
           <a href={contato.link} className="botao-ouro mt-10">
             <IconeWhatsApp className="size-6" />
             {contato.rotulo}
@@ -663,7 +644,7 @@ export default function Home() {
             <Marca rodape />
             {/* Ano fixo: atualizar a cada ano. */}
             <p className="w-full border-t border-white/10 pt-7 text-sm leading-relaxed text-marfim/60 sm:w-4/5">
-              © 2026 Funilaria e Pintura Belém · Rio Claro, SP · Todos os direitos reservados. Proibida a reprodução sem autorização.
+              © 2026 Funilaria e Pintura Belém · Rio Claro, SP · Todos os direitos reservados.
             </p>
           </div>
         </div>
@@ -680,7 +661,7 @@ export default function Home() {
         data-fixo
         href={contato.link}
         aria-label={contato.rotulo}
-        className="fixed right-6 bottom-6 z-30 hidden size-16 place-items-center rounded-full bg-whats text-white shadow-[0_12px_30px_-8px_rgb(0_0_0/.45)] transition-transform hover:scale-105 sm:grid"
+        className="fixed right-6 bottom-6 z-30 hidden size-16 place-items-center whats-flutuante rounded-full bg-whats text-white shadow-[0_12px_30px_-8px_rgb(0_0_0/.45)] sm:grid"
       >
         <IconeWhatsApp className="size-8" />
       </a>

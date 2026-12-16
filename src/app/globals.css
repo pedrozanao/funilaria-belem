@@ -56,11 +56,10 @@ section[id], footer[id] { scroll-margin-top: 4.5rem; }
 /* Um só formato de botão: retângulo de cantos suaves, texto condensado em caixa alta. */
 @utility botao {
   @apply inline-flex min-h-14 items-center justify-center gap-3 rounded-md px-7 font-rotulo text-[1.05rem] font-bold uppercase tracking-[0.06em];
-  transition: transform .2s cubic-bezier(.2,.7,.2,1), background-color .2s, color .2s, border-color .2s, box-shadow .2s;
-  &:hover { transform: translateY(-2px); }
-  &:active { transform: translateY(0) scale(.98); }
-  & .seta { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
-  &:hover .seta { transform: translateX(4px); }
+  /* O crescer com mola fica no bloco "Botões, links de ação e cards" mais abaixo. */
+  transition: translate .7s var(--mola), scale .7s var(--mola), background-color .3s, color .3s, border-color .3s, box-shadow .5s var(--saida);
+  & .seta { transition: transform .6s var(--mola); }
+  &:hover .seta { transform: translateX(5px); }
 }
 
 @layer components {
@@ -93,8 +92,17 @@ section[id], footer[id] { scroll-margin-top: 4.5rem; }
   .link-acao {
     @apply inline-flex min-h-11 items-center gap-2 font-rotulo text-base font-bold uppercase tracking-[0.08em];
   }
-  .link-acao .seta { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
-  .link-acao:hover .seta { transform: translateX(4px); }
+  .link-acao {
+    transform-origin: left center;
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 7px;
+    transition: scale .7s var(--mola), color .3s, text-decoration-color .35s;
+  }
+  .link-acao .seta { transition: transform .6s var(--mola); }
+  .link-acao:hover { text-decoration-color: currentColor; }
+  .link-acao:hover .seta { transform: translateX(6px); }
+  .text-ouro.link-acao:hover { color: #ecd49f; }
+  .text-ouro-escuro.link-acao:hover { color: #6b4f1c; }
 
   .traco {
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
@@ -104,11 +112,11 @@ section[id], footer[id] { scroll-margin-top: 4.5rem; }
   .traco:hover, .traco:focus-visible { background-size: 100% 1px; }
 
   .moldura { @apply relative overflow-hidden; }
-  .moldura img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-  .moldura:hover img, .cartao:hover .moldura img { transform: scale(1.04); }
+  .moldura img { transition: transform .9s var(--mola); }
+  .moldura:hover img, .cartao:hover .moldura img { transform: scale(1.08); }
 
-  .cartao { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
-  .cartao:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -24px rgb(11 26 46 / .55); }
+  .cartao { transition: translate .8s var(--mola), scale .8s var(--mola), box-shadow .6s var(--saida); }
+  .cartao-icone { transition: scale .7s var(--mola), rotate .7s var(--mola); }
 
   .campo {
     @apply mb-2 block font-rotulo text-sm font-semibold uppercase text-ouro-escuro;
@@ -155,8 +163,9 @@ section[id], footer[id] { scroll-margin-top: 4.5rem; }
   .vivo .anim-check, .cartao:hover .anim-check, .item:hover .anim-check { animation: conferir 2.6s ease-in-out infinite; }
 
   .entrada > :not(h1) { animation: entrar .9s cubic-bezier(.2,.7,.2,1) both; }
-  .entrada > :nth-child(2) { animation-delay: .9s; }
-  .entrada > :nth-child(3) { animation-delay: 1.05s; }
+  /* 1: sobretítulo, 2: título (anima palavra por palavra), 3: texto, 4: botões. */
+  .entrada > :nth-child(3) { animation-delay: .9s; }
+  .entrada > :nth-child(4) { animation-delay: 1.05s; }
   /* Título da capa: palavra por palavra, uma vez ao abrir a página. */
   .entrada .palavra {
     animation: palavra-sobe 2s var(--mola-suave) both, palavra-foco 1.6s var(--fade) both;
@@ -194,10 +203,63 @@ section[id], footer[id] { scroll-margin-top: 4.5rem; }
 [data-fixo] { transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s; }
 [data-fixo]:not(.mostrar) { transform: translateY(140%); opacity: 0; visibility: hidden; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s, visibility 0s .45s; }
 
-/* Perguntas */
+/* Textos corridos justificados, com hifenização em português para não abrir buracos entre as palavras.
+   Blocos centralizados (Seguradoras, Orçamento e rodapé) continuam centralizados. */
+main p:not(.sobretitulo), footer p:not(.sobretitulo) { text-align: justify; hyphens: auto; }
+main .text-center p, footer .text-center p { text-align: center; }
+/* Avaliações do Google: colunas estreitas com palavras longas abrem buracos se justificadas. */
+main .carrossel-v p { text-align: left; }
+
+/* Perguntas: o + gira com mola e a resposta abre deslizando (navegador sem suporte abre direto, como antes). */
 .pergunta summary::-webkit-details-marker { display: none; }
-.pergunta-mais svg { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
-.pergunta[open] .pergunta-mais svg { transform: rotate(45deg); }
+.pergunta summary { transition: color .3s; }
+.pergunta-mais { transition: scale .7s var(--mola), background-color .35s, color .35s; }
+.pergunta-mais svg { transition: transform .8s var(--mola); }
+.pergunta[open] .pergunta-mais { background: var(--color-ouro); color: var(--color-noite); }
+.pergunta[open] .pergunta-mais svg { transform: rotate(135deg); }
+@supports selector(::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root { interpolate-size: allow-keywords; }
+    .pergunta::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size .85s cubic-bezier(.45, 0, .2, 1), content-visibility .85s allow-discrete;
+    }
+    .pergunta[open]::details-content { block-size: auto; }
+    .pergunta summary + p { opacity: 0; translate: 0 -12px; transition: opacity .5s, translate .9s var(--mola-suave); }
+    .pergunta[open] summary + p { opacity: 1; translate: 0; transition-delay: .2s; }
+  }
+}
+
+/* Botões, links de ação, cards e o +: crescem com mola ao passar o mouse, como as fotos de veículos. */
+/* Header: logo, itens do menu e botão do menu no celular. */
+.marca-link { transform-origin: left center; transition: scale .7s var(--mola); }
+.menu-link { transition: color .3s, background-size .45s var(--saida), scale .7s var(--mola); }
+.menu-botao { transition: scale .7s var(--mola), border-color .3s, color .3s; }
+
+.whats-flutuante { transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s, scale .7s var(--mola), box-shadow .5s var(--saida); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .botao-ouro:hover, .botao-noite:hover, .botao-linha:hover { translate: 0 -3px; scale: 1.06; }
+  .botao-ouro:hover { box-shadow: 0 22px 40px -14px rgb(212 180 115 / .85); }
+  .botao-noite:hover, .botao-linha:hover { box-shadow: 0 20px 36px -18px rgb(11 26 46 / .6); }
+  .botao-ouro:active, .botao-noite:active, .botao-linha:active { translate: 0; scale: .97; transition-duration: .15s; }
+
+  .link-acao:hover { scale: 1.08; }
+
+  .cartao:hover { translate: 0 -8px; scale: 1.03; box-shadow: 0 34px 60px -28px rgb(11 26 46 / .7); }
+  .cartao:hover .cartao-icone { scale: 1.12; rotate: -6deg; }
+
+  .whats-flutuante:hover { scale: 1.14; box-shadow: 0 20px 40px -10px rgb(37 211 102 / .55); }
+  .whats-flutuante:active { scale: .96; }
+
+  .marca-link:hover { scale: 1.07; }
+  .marca-link:active { scale: .97; transition-duration: .15s; }
+  .menu-link:hover { scale: 1.12; }
+  .menu-botao:hover { scale: 1.1; border-color: var(--color-ouro); color: var(--color-ouro); }
+
+  .pergunta summary:hover { color: var(--color-ouro-escuro); }
+  .pergunta summary:hover .pergunta-mais { scale: 1.15; }
+}
 
 /* Texto que reage à rolagem (só CSS, sem esconder nada se o navegador não suportar):
    - capa: o bloco de texto sobe e some enquanto a capa sai da tela;

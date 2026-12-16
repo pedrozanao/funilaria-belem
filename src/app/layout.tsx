@@ -12,12 +12,19 @@ const condensada = Barlow_Condensed({
 });
 const corpo = Inter({ variable: "--font-corpo", subsets: ["latin"], display: "swap" });
 
+// Endereço público do site, para a imagem de prévia ao compartilhar o link (WhatsApp, redes).
+// Na Vercel vem do próprio projeto; fora dela, usa o endereço local.
+const enderecoSite = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:20129";
+
 export const metadata: Metadata = {
-  title: "Funilaria e Pintura Belém | Rio Claro, SP desde 1980",
+  metadataBase: new URL(enderecoSite),
+  title: "Funilaria e Pintura BELÉM",
   description:
     "Funilaria, pintura em cabine, polimento e cristalização em Rio Claro. Atendemos particulares e diversas seguradoras. Rua 8 B, 860, Bela Vista.",
   openGraph: {
-    title: "Funilaria e Pintura Belém · Rio Claro, SP",
+    title: "Funilaria e Pintura BELÉM · Rio Claro, SP",
     description: "Funilaria e pintura em cabine na Bela Vista, desde 1980. Particulares e seguradoras.",
     images: ["/fotos/fachada-belem-3.jpg"],
     locale: "pt_BR",

@@ -4,9 +4,10 @@ export const oficina = {
   desde: 1980,
   notaGoogle: "4,7",
   totalAvaliacoes: 89, // conferido no mapa do Google em 15/12/2026
-  endereco: "Rua 8 B, 860 · Bela Vista",
-  cidade: "Rio Claro, SP",
-  cep: "13506-739", // o cartão antigo mostra 13506-740: confirmar
+  // Endereço no formato do Google, confirmado pelo proprietário em 17/12/2026.
+  endereco: "Rua 8 B, 860 - Bela Vista",
+  cidade: "Rio Claro - SP",
+  cep: "13506-739",
   telefones: [
     { exibicao: "(19) 3534-0385", link: "tel:+551935340385" },
     { exibicao: "(19) 3523-2120", link: "tel:+551935232120" }, 
@@ -16,16 +17,16 @@ export const oficina = {
   email: "oficinabelem@terra.com.br",
   // Confirmado pelo proprietário.
   horario: [
-    { dias: "Segunda a quinta", horas: "08:00 às 11:00 e 12:40 às 17:30" },
-    { dias: "Sexta", horas: "08:00 às 11:00 e 12:40 às 17:00" },
+    { dias: "Segunda a quinta", horas: "08:00h às 11:00h e 12:40h às 17:30h" },
+    { dias: "Sexta", horas: "08:00h às 11:00h e 12:40h às 17:00h" },
     { dias: "Sábado e domingo", horas: "Fechado" },
   ],
   // Aparecem primeiro no carrossel, nesta ordem (nomes dos arquivos em public/fotos/veiculos).
   // Do mais luxuoso para o menos luxuoso.
   destaques: [
-    "belem-bmw-x6.jpg", // BMW X6
-    "belem-volvo-xc90.jpg", // Volvo XC90
-    "belem-volvo-xc60.jpg", // Volvo XC60
+    "belem-bmw-x6-2.jpg", // BMW X6
+    "belem-volvo-xc90-2.jpg", // Volvo XC90
+    "belem-volvo-xc60-2.jpg", // Volvo XC60
     "belem-jaguar-xe.jpg", // Jaguar XE
     "unnamed (3).jpg", // Mercedes GLB
     "unnamed (12).jpg", // Mercedes Classe C
@@ -36,12 +37,12 @@ export const oficina = {
     "unnamed (9).jpg", // Toyota RAV4
     "unnamed (6).jpg", // Ford Ranger
     "unnamed (8).jpg", // Jeep Commander
-    "belem-haval-h6.jpg", // Haval H6
-    "belem-byd-song.jpg", // BYD Song
+    "belem-haval-h6-2.jpg", // Haval H6
+    "belem-byd-song-2.jpg", // BYD Song
     "unnamed (5).jpg", // VW Jetta
     "unnamed (7).jpg", // Fiat Fastback Abarth
     "unnamed (11).jpg", // Hyundai Creta
-    "belem-ora-03.jpg", // GWM Ora 03
+    "belem-ora-03-2.jpg", // GWM Ora 03
     "unnamed (2).jpg", // Nissan Versa
   ],
   // Aparecem em "Quais são as formas de pagamento?" nas perguntas frequentes.

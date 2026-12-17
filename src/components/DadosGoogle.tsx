@@ -3,7 +3,7 @@ import { enderecoSite } from "@/data/site";
 
 // Ficha da oficina no formato que o Google lê (schema.org, JSON-LD): nome, endereço, telefones,
 // horário, localização no mapa e redes. Ajuda a aparecer nas buscas locais ("funilaria em Rio Claro").
-// Só dados reais de src/data/oficina.ts. O CEP fica de fora até ser confirmado (ver oficina.cep).
+// Só dados reais de src/data/oficina.ts.
 const horas: [string[], string, string][] = [
   [["Monday", "Tuesday", "Wednesday", "Thursday"], "08:00", "11:00"],
   [["Monday", "Tuesday", "Wednesday", "Thursday"], "12:40", "17:30"],
@@ -29,7 +29,7 @@ const ficha = {
   description:
     "Funilaria e pintura em Rio Claro, SP, desde 1980: funilaria, pintura em cabine, laboratório de cores, polimento e cristalização. Atende particulares e sinistros de seguradoras.",
   url: enderecoSite,
-  image: `${enderecoSite}/fotos/fachada-belem-3.jpg`,
+  image: `${enderecoSite}/fotos/fachada-belem-6.jpg`,
   logo: `${enderecoSite}/icon.png`,
   telephone: "+55-19-3534-0385",
   email: oficina.email,
@@ -38,6 +38,7 @@ const ficha = {
     "@type": "PostalAddress",
     streetAddress: "Rua 8 B, 860",
     addressLocality: "Rio Claro",
+    postalCode: oficina.cep,
     addressRegion: "SP",
     addressCountry: "BR",
   },

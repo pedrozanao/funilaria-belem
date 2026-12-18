@@ -1,3 +1,5 @@
+import type { NomeIcone } from "@/components/Icone";
+
 // Dados da oficina em um só lugar. Fontes: perfil no Google, Facebook e cartão da oficina.
 export const oficina = {
   nome: "Funilaria e Pintura Belém",
@@ -22,28 +24,28 @@ export const oficina = {
     { dias: "Sábado e domingo", horas: "Fechado" },
   ],
   // Aparecem primeiro no carrossel, nesta ordem (nomes dos arquivos em public/fotos/veiculos).
-  // Do mais luxuoso para o menos luxuoso.
+  // Do mais luxuoso para o menos luxuoso. O modelo vira o texto alternativo da foto.
   destaques: [
-    "belem-bmw-x6-2.jpg", // BMW X6
-    "belem-volvo-xc90-2.jpg", // Volvo XC90
-    "belem-volvo-xc60-2.jpg", // Volvo XC60
-    "belem-jaguar-xe.jpg", // Jaguar XE
-    "unnamed (3).jpg", // Mercedes GLB
-    "unnamed (12).jpg", // Mercedes Classe C
-    "unnamed (10).jpg", // Audi Q3 Sportback
-    "unnamed.jpg", // BMW X1
-    "unnamed (1).jpg", // BYD Seal
-    "unnamed (4).jpg", // Toyota Hilux GR
-    "unnamed (9).jpg", // Toyota RAV4
-    "unnamed (6).jpg", // Ford Ranger
-    "unnamed (8).jpg", // Jeep Commander
-    "belem-haval-h6-2.jpg", // Haval H6
-    "belem-byd-song-2.jpg", // BYD Song
-    "unnamed (5).jpg", // VW Jetta
-    "unnamed (7).jpg", // Fiat Fastback Abarth
-    "unnamed (11).jpg", // Hyundai Creta
-    "belem-ora-03-2.jpg", // GWM Ora 03
-    "unnamed (2).jpg", // Nissan Versa
+    { arquivo: "belem-bmw-x6-2.jpg", modelo: "BMW X6" },
+    { arquivo: "belem-volvo-xc90-2.jpg", modelo: "Volvo XC90" },
+    { arquivo: "belem-volvo-xc60-2.jpg", modelo: "Volvo XC60" },
+    { arquivo: "belem-jaguar-xe.jpg", modelo: "Jaguar XE" },
+    { arquivo: "unnamed (3).jpg", modelo: "Mercedes GLB" },
+    { arquivo: "unnamed (12).jpg", modelo: "Mercedes Classe C" },
+    { arquivo: "unnamed (10).jpg", modelo: "Audi Q3 Sportback" },
+    { arquivo: "unnamed.jpg", modelo: "BMW X1" },
+    { arquivo: "unnamed (1).jpg", modelo: "BYD Seal" },
+    { arquivo: "unnamed (4).jpg", modelo: "Toyota Hilux GR" },
+    { arquivo: "unnamed (9).jpg", modelo: "Toyota RAV4" },
+    { arquivo: "unnamed (6).jpg", modelo: "Ford Ranger" },
+    { arquivo: "unnamed (8).jpg", modelo: "Jeep Commander" },
+    { arquivo: "belem-haval-h6-2.jpg", modelo: "Haval H6" },
+    { arquivo: "belem-byd-song-2.jpg", modelo: "BYD Song" },
+    { arquivo: "unnamed (5).jpg", modelo: "VW Jetta" },
+    { arquivo: "unnamed (7).jpg", modelo: "Fiat Fastback Abarth" },
+    { arquivo: "unnamed (11).jpg", modelo: "Hyundai Creta" },
+    { arquivo: "belem-ora-03-2.jpg", modelo: "GWM Ora 03" },
+    { arquivo: "unnamed (2).jpg", modelo: "Nissan Versa" },
   ],
   // Aparecem em "Quais são as formas de pagamento?" nas perguntas frequentes.
   pagamentos: ["dinheiro", "Pix", "cartão de débito", "cartão de crédito, com parcelamento"],
@@ -53,6 +55,54 @@ export const oficina = {
   rotas: "https://www.google.com/maps/dir/?api=1&destination=-22.4028027,-47.5521147",
   mapa: "https://www.google.com/maps?q=Funilaria+e+Pintura+Bel%C3%A9m,+Rua+8+B,+860,+Rio+Claro&z=18&t=k&hl=pt-BR&output=embed", // t=k abre em satélite
 };
+
+// Textos aprovados pela revisora. Ficam aqui, e não em page.tsx, porque a ficha para o Google
+// (src/components/DadosGoogle.tsx) usa os mesmos textos: o que o Google lê é sempre igual ao que aparece na página.
+// Serviços: cards da seção "Nossos serviços".
+export const servicos: { titulo: string; icone: NomeIcone; foto: string; alt: string; texto: string }[] = [
+  {
+    titulo: "Funilaria",
+    icone: "martelo",
+    foto: "/fotos/servicos/funilaria-solda.jpg",
+    alt: "Funileiro trabalhando na lataria de um carro",
+    texto: "Recuperação de lataria, solda e alinhamento de peças, visando sempre se aproximar da originalidade do veículo.",
+  },
+  {
+    titulo: "Pintura em cabine",
+    icone: "pistola",
+    foto: "/fotos/servicos/pintura-cabine.jpg",
+    alt: "Pintor aplicando tinta em um carro dentro da cabine de pintura",
+    texto: "Preparação completa da superfície, pintura e verniz em cabine fechada, protegida da poeira, para um acabamento fino e cheio de brilho.",
+  },
+  {
+    titulo: "Polimento com cristalização",
+    icone: "brilho",
+    foto: "/fotos/servicos/polimento-cristalizacao.jpg",
+    alt: "Polimento da pintura de um carro azul com politriz",
+    texto: "Polimento técnico com corte, refino e lustro, removendo riscos leves, manchas e opacidade, devolvendo o brilho ao seu veículo.",
+  },
+];
+
+// Perguntas frequentes: seção "Perguntas frequentes" da página.
+// Só respostas com informações confirmadas da oficina.
+export const perguntas: { pergunta: string; resposta: string }[] = [
+  {
+    pergunta: "A oficina presta serviço particular e por seguro?",
+    resposta: "Sim. Atendemos serviços particulares e sinistros de diversas seguradoras, seja segurado ou terceiro. Como oficina referenciada, acompanhamos todo o processo junto à seguradora, da vistoria à entrega do veículo.",
+  },
+  {
+    pergunta: "Preciso agendar para fazer um orçamento ou vistoria?",
+    resposta: "Para orçamento, não é preciso agendar: basta trazer o veículo à oficina em horário comercial. Para vistoria, compareça com o veículo no dia agendado, também em horário comercial, e realizamos a vistoria na hora.",
+  },
+  {
+    pergunta: "A cor da pintura fica igual à do carro?",
+    resposta: "Sim. A tinta é formulada a partir da cor original do veículo e ajustada em nosso laboratório até ficar próxima à tonalidade original, garantindo uniformidade com o restante da pintura.",
+  },
+  {
+    pergunta: "Quais são as formas de pagamento?",
+    resposta: "Aceitamos dinheiro, Pix e cartões de débito e crédito. No crédito, as condições de parcelamento são informadas junto com o orçamento.",
+  },
+];
 
 // Comentários copiados do perfil no Google em 15/12/2026: os de 4 e 5 estrelas que têm texto
 // (fora "Bom", "OK" e "Ótima", que não dizem nada, as da família Zanão e a do Erik, que tinha crítica). Só o primeiro nome, sem foto; empresas com o nome da conta.

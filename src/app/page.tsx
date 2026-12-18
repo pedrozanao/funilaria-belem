@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Icone, IconeFacebook, IconeGoogle, IconeInstagram, IconeWhatsApp, type NomeIcone } from "@/components/Icone";
 import Movimento from "@/components/Movimento";
 import Titulo from "@/components/Titulo";
-import { avaliacoes, contatoPrincipal as contato, linkWhats, oficina } from "@/data/oficina";
+import { avaliacoes, contatoPrincipal as contato, linkWhats, oficina, perguntas, servicos } from "@/data/oficina";
 
 const menu = [
   ["Serviços", "#servicos"],
@@ -35,38 +35,18 @@ function fotosDe(pasta: string) {
 }
 
 const posicao = (nome: string) => {
-  const i = oficina.destaques.indexOf(nome);
+  const i = oficina.destaques.findIndex((d) => d.arquivo === nome);
   return i < 0 ? oficina.destaques.length : i;
 };
+// O texto alternativo diz o modelo do carro (o Google lê esse texto para entender a foto).
 const veiculos = fotosDe("veiculos")
   .sort((a, b) => posicao(a.nome) - posicao(b.nome))
-  .map((f) => f.src);
+  .map((f) => {
+    const modelo = oficina.destaques.find((d) => d.arquivo === f.nome)?.modelo;
+    return { src: f.src, alt: modelo ? `${modelo} reparado na Funilaria e Pintura Belém, em Rio Claro` : "Veículo reparado na Funilaria e Pintura Belém, em Rio Claro" };
+  });
 
 type Cartao = { titulo: string; icone: NomeIcone; fotos: string[]; alt: string; texto: string; posicao?: string };
-
-const servicos: Cartao[] = [
-  {
-    titulo: "Funilaria",
-    icone: "martelo",
-    fotos: ["/fotos/servicos/funilaria-solda.jpg"],
-    alt: "Funileiro trabalhando na lataria de um carro",
-    texto: "Recuperação de lataria, solda e alinhamento de peças, visando sempre se aproximar da originalidade do veículo.",
-  },
-  {
-    titulo: "Pintura em cabine",
-    icone: "pistola",
-    fotos: ["/fotos/servicos/pintura-cabine.jpg"],
-    alt: "Pintor aplicando tinta em um carro dentro da cabine de pintura",
-    texto: "Preparação completa da superfície, pintura e verniz em cabine fechada, protegida da poeira, para um acabamento fino e cheio de brilho.",
-  },
-  {
-    titulo: "Polimento com cristalização",
-    icone: "brilho",
-    fotos: ["/fotos/servicos/polimento-cristalizacao.jpg"],
-    alt: "Polimento da pintura de um carro azul com politriz",
-    texto: "Polimento técnico com corte, refino e lustro, removendo riscos leves, manchas e opacidade, devolvendo o brilho ao seu veículo.",
-  },
-];
 
 // Estrutura da oficina: não são serviços vendidos à parte, por isso não têm botão de orçamento.
 const diferenciais: Cartao[] = [
@@ -92,23 +72,6 @@ const etapas = [
   ["Orçamento", "Orçamento sem compromisso, com os valores das peças cotados na hora. Rápido e claro, para você ficar ciente de tudo o que será realizado no seu carro."],
   ["Reparo e pintura", "Funilaria, preparação e pintura em cabine fechada, tudo realizado com muito profissionalismo e nas melhores condições, dentro da própria oficina."],
   ["Entrega", "Revisamos o acabamento e entregamos o seu carro com agilidade, conferindo tudo junto com você."],
-];
-
-// Só respostas com informações confirmadas da oficina.
-const perguntas = [
-  [
-    "A oficina presta serviço particular e por seguro?",
-    "Sim. Atendemos serviços particulares e sinistros de diversas seguradoras, seja segurado ou terceiro. Como oficina referenciada, acompanhamos todo o processo junto à seguradora, da vistoria à entrega do veículo.",
-  ],
-  [
-    "Preciso agendar para fazer um orçamento ou vistoria?",
-    "Para orçamento, não é preciso agendar: basta trazer o veículo à oficina em horário comercial. Para vistoria, compareça com o veículo no dia agendado, também em horário comercial, e realizamos a vistoria na hora.",
-  ],
-  [
-    "A cor da pintura fica igual à do carro?",
-    "Sim. A tinta é formulada a partir da cor original do veículo e ajustada em nosso laboratório até ficar próxima à tonalidade original, garantindo uniformidade com o restante da pintura.",
-  ],
-  ["Quais são as formas de pagamento?", "Aceitamos dinheiro, Pix e cartões de débito e crédito. No crédito, as condições de parcelamento são informadas junto com o orçamento."],
 ];
 
 const externo = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -343,7 +306,7 @@ export default function Home() {
             </div>
             <ul data-vivo data-grupo className="mt-14 grid gap-6 md:grid-cols-3">
               {servicos.map((s) => (
-                <CartaoOficina key={s.titulo} cartao={s}>
+                <CartaoOficina key={s.titulo} cartao={{ ...s, fotos: [s.foto] }}>
                   <a href={linkWhats(`Olá! Quero um orçamento de ${s.titulo.toLowerCase()} para o meu carro.`)} className="link-acao mt-auto pt-5 text-ouro">
                     Orçar este serviço
                     <Seta />
@@ -392,12 +355,12 @@ export default function Home() {
             <div className="rolagem-trilho">
               {[0, 1].map((copia) => (
                 <ul key={copia} aria-hidden={copia === 1} className="flex shrink-0">
-                  {veiculos.map((src, i) => (
+                  {veiculos.map(({ src, alt }) => (
                     <li key={src} className="mr-5 w-[72vw] shrink-0 sm:w-[44vw] lg:w-[22rem]">
                       <div className="moldura aspect-[3/4] rounded-lg">
                         <Image
                           src={src}
-                          alt={copia === 1 ? "" : `Veículo reparado na Funilaria Belém, foto ${i + 1}`}
+                          alt={copia === 1 ? "" : alt}
                           fill
                           sizes="(min-width: 1024px) 352px, (min-width: 640px) 44vw, 72vw"
                           className="object-cover"
@@ -524,7 +487,7 @@ export default function Home() {
               </a>
             </div>
             <div data-grupo className="border-t-2 border-noite lg:col-span-7">
-              {perguntas.map(([p, r], i) => (
+              {perguntas.map(({ pergunta: p, resposta: r }, i) => (
                 <details key={p} className="pergunta border-b border-linha" open={i === 0}>
                   <summary className="flex min-h-18 cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-xl font-bold uppercase sm:text-2xl">
                     {p}

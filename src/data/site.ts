@@ -1,5 +1,4 @@
-// Endereço público do site. Na Vercel vem do próprio projeto (domínio de produção);
-// fora dela, usa o endereço local. Usado na prévia de links, no sitemap e no robots.txt.
-export const enderecoSite = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:20129";
+// Endereço público do site, usado no canonical, na prévia de links, no sitemap,
+// no robots.txt e na ficha da oficina para o Google. Fixo no domínio próprio para
+// que o Google trate funilariabelem.com.br como o endereço oficial.
+export const enderecoSite = "https://funilariabelem.com.br";

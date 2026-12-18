@@ -24,6 +24,8 @@ export const metadata: Metadata = {
     title: "Funilaria e Pintura BELÉM · Rio Claro, SP",
     description: "Funilaria e pintura em cabine na Bela Vista, desde 1980. Particulares e seguradoras.",
     images: ["/fotos/fachada-belem-6.jpg"],
+    url: "/",
+    siteName: "Funilaria e Pintura BELÉM",
     locale: "pt_BR",
     type: "website",
   },

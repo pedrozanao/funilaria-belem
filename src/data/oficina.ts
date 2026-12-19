@@ -49,8 +49,8 @@ export const oficina = {
   ],
   // Aparecem em "Quais são as formas de pagamento?" nas perguntas frequentes.
   pagamentos: ["dinheiro", "Pix", "cartão de débito", "cartão de crédito, com parcelamento"],
-  instagram: "https://www.instagram.com/funilaria_pintura_belem/",
-  facebook: "https://www.facebook.com/p/Funilaria-e-Pintura-BEL%C3%89M-100063538508323/",
+  instagram: "https://www.instagram.com/funilaria_belem/",
+  facebook: "https://www.facebook.com/funilariabelem",
   google: "https://www.google.com/maps/search/?api=1&query=Funilaria+e+Pintura+Bel%C3%A9m+Rio+Claro",
   rotas: "https://www.google.com/maps/dir/?api=1&destination=-22.4028027,-47.5521147",
   mapa: "https://www.google.com/maps?q=Funilaria+e+Pintura+Bel%C3%A9m,+Rua+8+B,+860,+Rio+Claro&z=18&t=k&hl=pt-BR&output=embed", // t=k abre em satélite
